@@ -1,0 +1,6 @@
+rdflib>=7.0
+pyshacl>=0.25
+pandas>=2.0
+openpyxl>=3.1
+psycopg2-binary>=2.9
+python-dotenv>=1.0

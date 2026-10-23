@@ -1,0 +1,38 @@
+# --- Credenciales y configuración local ---
+.env
+*.pem
+*.key
+
+# --- Pentaho Data Integration ---
+.kettle/
+kettle.properties
+repositories.xml
+shared.xml
+*.log
+*.ktr.bak
+*.kjb.bak
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# --- Base de datos ---
+*.dump
+*.backup
+
+# --- Datos ---
+# Los datos originales se suben si pesan menos de 50 MB por archivo.
+# Si un archivo es más grande, añádelo aquí y explica cómo descargarlo en data/README.md.
+# data/raw/TABLA_ACCIDENTES_23.XLSX
+
+# --- Sistema operativo y editores ---
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*
+.vscode/
+.idea/
+*.swp

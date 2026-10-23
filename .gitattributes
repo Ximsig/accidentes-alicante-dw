@@ -1,0 +1,19 @@
+# Normaliza finales de línea (evita conflictos entre Windows, Mac y Linux)
+* text=auto
+
+*.sql  text eol=lf
+*.md   text eol=lf
+*.py   text eol=lf
+*.ttl  text eol=lf
+*.rq   text eol=lf
+*.csv  text eol=lf
+*.ktr  text eol=lf
+*.kjb  text eol=lf
+
+# Archivos binarios
+*.xlsx binary
+*.xls  binary
+*.pdf  binary
+*.png  binary
+*.jpg  binary
+*.zip  binary

@@ -1,0 +1,13 @@
+# Responsables de revisión de cada carpeta.
+# Sustituye los @usuario por los nombres de usuario de GitHub de cada uno.
+# GitHub pedirá automáticamente su revisión en los pull requests que toquen su carpeta.
+
+*                 @usuario-ximo
+/docs/fuentes/    @usuario-miguel
+/viz/             @usuario-miguel
+/sql/             @usuario-lucas
+/docs/diagramas/  @usuario-lucas
+/etl/             @usuario-blanca
+/data/            @usuario-blanca
+/rdf/             @usuario-ximo
+/docs/memoria/    @usuario-ximo

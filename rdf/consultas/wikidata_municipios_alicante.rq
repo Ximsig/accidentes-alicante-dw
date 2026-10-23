@@ -1,0 +1,17 @@
+# Municipios de la provincia de Alicante en Wikidata (enlazados por código INE, P772)
+# Endpoint: https://query.wikidata.org/sparql
+# Uso: enriquecer dim_municipio y generar enlaces schema:sameAs en las tripletas RDF.
+PREFIX wdt:      <http://www.wikidata.org/prop/direct/>
+PREFIX wikibase: <http://wikiba.se/ontology#>
+PREFIX bd:       <http://www.bigdata.com/rdf#>
+
+SELECT ?municipio ?codigoINE ?municipioLabel ?poblacion ?superficie_km2 ?coord WHERE {
+  ?municipio wdt:P772 ?codigoINE .                         # código INE de municipio
+  FILTER(STRLEN(?codigoINE) = 5 && STRSTARTS(?codigoINE, "03"))   # 03 = provincia de Alicante
+  FILTER NOT EXISTS { ?municipio wdt:P576 ?fechaDisolucion }      # excluye municipios extinguidos
+  OPTIONAL { ?municipio wdt:P1082 ?poblacion }             # población
+  OPTIONAL { ?municipio wdt:P2046 ?superficie_km2 }        # superficie
+  OPTIONAL { ?municipio wdt:P625 ?coord }                  # coordenadas
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "es,ca,en". }
+}
+ORDER BY ?codigoINE
