@@ -1,0 +1,135 @@
+﻿PAQUETE PLANO DE DATOS - PROYECTO ACCIDENTES ALICANTE
+Fuentes: DGT, INE, AEMET. Periodo analitico: 2023-2024.
+Todos los ficheros estan EN LA RAIZ de este ZIP: NO hay subcarpetas.
+
+PREFIJOS:
+  ORIGINAL   = fuente tal como se recibio (sin filtrar o transformacion principal).
+  FILTRADO   = seleccion de registros de Alicante, sin fusion con otras fuentes.
+  PROCESADO  = datos transformados, unidos o normalizados, listos como insumo para ETL.
+  REFERENCIA = diccionarios, documentacion o tablas auxiliares.
+  ANALISIS   = informe exploratorio / calidad de datos.
+
+INVENTARIO DE ARCHIVOS (nombre final | origen | descripcion | bytes | SHA256):
+
+DGT_ORIGINAL_ESPANA_ACCIDENTES_CON_VICTIMAS_2023.xlsx
+    Nombre/origen anterior: TABLA_ACCIDENTES_23.XLSX
+    Contenido: DGT original sin filtrar; datos de toda Espana, 2023
+    Tamano: 25,213,703 bytes
+    SHA256: d46c80382cb1d6655111735decfade72fe85b97abc315a9584e2c291f81f1e8b
+
+DGT_ORIGINAL_ESPANA_ACCIDENTES_CON_VICTIMAS_2024.xlsx
+    Nombre/origen anterior: TABLA_ACCIDENTES_24.XLSX
+    Contenido: DGT original sin filtrar; datos de toda Espana, 2024
+    Tamano: 25,357,990 bytes
+    SHA256: 4c39dbdf3c31fcd0c99a0b9e68fdd7fc017c689cda01546d1d34545a3c64b387
+
+DGT_REFERENCIA_DICCIONARIO_VARIABLES_ACCIDENTES.xlsx
+    Nombre/origen anterior: Diccionario_Tabla_Accidentes (1).xlsx
+    Contenido: Diccionario de variables DGT; referencia original
+    Tamano: 42,553 bytes
+    SHA256: 1df06643eff95dd7f3211fca7fad2c95f2d926930d12ca97a345c764995d0ae9
+
+DGT_FILTRADO_ALICANTE_ACCIDENTES_2023.csv
+    Nombre/origen anterior: accidentes_alicante_2023.csv
+    Contenido: DGT filtrado a provincia de Alicante, 2023; CSV
+    Tamano: 731,461 bytes
+    SHA256: be3be9abdc10e53a3432551ad823a685fa00689bebcd69cf8d4785a7ea175ac1
+
+DGT_FILTRADO_ALICANTE_ACCIDENTES_2024.csv
+    Nombre/origen anterior: accidentes_alicante_2024.csv
+    Contenido: DGT filtrado a provincia de Alicante, 2024; CSV
+    Tamano: 703,732 bytes
+    SHA256: 8e4f88fb133cd3f6a20818f11afcb39ca0d01a5c6148e868fc9139729abe38b8
+
+DGT_PROCESADO_ALICANTE_ACCIDENTES_UNIFICADOS_2023_2024.csv
+    Nombre/origen anterior: accidentes_alicante_2023_2024.csv
+    Contenido: DGT unificado/filtrado 2023+2024, CSV para analisis/ETL
+    Tamano: 1,434,105 bytes
+    SHA256: 4e25017355ee958df422fe443b50a292ef4f8d14fe5d84f563eb4adf69056849
+
+DGT_PROCESADO_ALICANTE_ACCIDENTES_UNIFICADOS_2023_2024.xlsx
+    Nombre/origen anterior: accidentes_alicante_2023_2024.xlsx
+    Contenido: DGT unificado/filtrado 2023+2024, version Excel
+    Tamano: 1,574,890 bytes
+    SHA256: 2315af3653464da85139df673d97e0ad2637adc4df4ba7c03efe90fe59fe81e8
+
+INE_ORIGINAL_ALICANTE_POBLACION_MUNICIPIOS_TABLA_2856.xlsx
+    Nombre/origen anterior: 2856.xlsx
+    Contenido: INE tabla 2856 original; poblacion municipal historica
+    Tamano: 73,140 bytes
+    SHA256: 2562c9e9f0a4120650bab1d18f4e35cfb9c9f2fa41d840e70ec2a0a555e20a1f
+
+INE_PROCESADO_ALICANTE_POBLACION_MUNICIPIOS_2023_2024.csv
+    Nombre/origen anterior: ine_poblacion_alicante_2023_2024.csv
+    Contenido: Poblacion municipal 2023-2024 normalizada en formato largo; CSV
+    Tamano: 10,887 bytes
+    SHA256: b0532f9950aa7f6f68de957b05a0c63829be893aac7b98c3abad9807104f1114
+
+INE_PROCESADO_ALICANTE_POBLACION_MUNICIPIOS_2023_2024.xlsx
+    Nombre/origen anterior: ine_poblacion_alicante_normalizada.xlsx
+    Contenido: Poblacion municipal 2023-2024 normalizada; Excel
+    Tamano: 17,209 bytes
+    SHA256: 73635edc50dc8fa6dd7fa11883a9e5ce013c68e45e98de5565b34449d091b997
+
+INE_ORIGINAL_ALICANTE_CAPITAL_TASA_MORTALIDAD_TRAFICO_TABLA_61798.xlsx
+    Nombre/origen anterior: 61798.xlsx
+    Contenido: INE tabla 61798 agregada: capital Alicante, NO toda la provincia
+    Tamano: 4,561 bytes
+    SHA256: a01182728549d57110d81074e0fd2b0e08d0d6317249c5492bd98386aa8ac814
+
+AEMET_ORIGINAL_ESTADISTICAS_METEOROLOGICAS_2023.zip
+    Nombre/origen anterior: evmf_estadistica_anual_2023.zip
+    Contenido: AEMET anual 2023, ZIP oficial; incluye mensuales y normales en ZIP internos
+    Tamano: 880,039 bytes
+    SHA256: 725b092ed29004f67b5066b715bc4c9705c3acb70e6dcb9583e05b60b04c7f7d
+
+AEMET_ORIGINAL_ESTADISTICAS_METEOROLOGICAS_2024.zip
+    Nombre/origen anterior: evmf_estadistica_anual_2024.zip
+    Contenido: AEMET anual 2024, ZIP oficial; incluye mensuales y normales en ZIP internos
+    Tamano: 824,264 bytes
+    SHA256: 65a1ad387068bdfc7b067668d8b03de5ea9423706609f5d87af15381444c9261
+
+AEMET_PROCESADO_ALICANTE_METEO_MENSUAL_ESTACIONES_2023_2024.csv
+    Nombre/origen anterior: aemet_alicante_mensual_2023_2024.csv
+    Contenido: AEMET mensual de estaciones alicantinas, 2023-2024; resumen para ETL
+    Tamano: 5,083 bytes
+    SHA256: 75bfa958113e00b743c90b58966cee0d9fa8abb94ae1b6747051c1648defa92a
+
+AEMET_PROCESADO_ALICANTE_NORMALES_CLIMATICAS_1991_2020.csv
+    Nombre/origen anterior: aemet_alicante_normales_1991_2020.csv
+    Contenido: AEMET normales climaticas 1991-2020 de estaciones alicantinas
+    Tamano: 2,511 bytes
+    SHA256: 885284899972965630ae8067afa2fcc9dd731013b083e95d538afbebf6308d42
+
+DGT_ANALISIS_INFORME_EXPLORATORIO_ALICANTE.xlsx
+    Nombre/origen anterior: informe_exploratorio_DGT_Alicante.xlsx
+    Contenido: Informe exploratorio y controles de calidad DGT Alicante, Excel
+    Tamano: 37,182 bytes
+    SHA256: fb689d3d3cb8b8ac3a5e3ac0aebfc786bc678d53c4ef984030e01a2647e0b9cd
+
+DOC_REFERENCIA_README_DATOS_PROYECTO.md
+    Nombre/origen anterior: README_DATOS.md
+    Contenido: Documentacion general de los datos, notas del paquete previo
+    Tamano: 2,299 bytes
+    SHA256: 77eca0ed1f68952b4ce624f39b6e1a0daf68b4846d2f153a3f45c93eb1289213
+
+DOC_REFERENCIA_README_FUENTES_DEL_PROYECTO.md
+    Nombre/origen anterior: docs/fuentes/README_datos.md
+    Contenido: Documentacion de fuentes, requiere actualizar el estado del IGN
+    Tamano: 2,022 bytes
+    SHA256: aaa43fc9fe098e142a56ed9297646c33673d2d142a76866ebedcffc2cbcc8881
+
+NOTAS IMPORTANTES:
+- Los XLSX DGT ORIGINALES contienen accidentes de TODA ESPANA; para la practica se usan los CSV filtrados de Alicante.
+- El Excel 61798 del INE es un indicador agregado de mortalidad para la CAPITAL Alicante y no una tabla provincial por municipios.
+- La meteorologia de AEMET esta agregada por estacion y mes; NO describe el tiempo exacto de cada accidente.
+- Los CSV procesados deben reproducirse formalmente mediante los trabajos ETL de Pentaho para la entrega de la practica.
+- Los documentos README anteriores se incluyen como referencia, pero pueden tener notas desactualizadas sobre fuentes pendientes.
+- Los GeoPackage del IGN NO estan incluidos: no se adjuntaron a esta conversacion, aunque se hayan descargado localmente.
+- Tampoco se incluyen los PDF del enunciado/teoria: no estan montados entre los archivos disponibles para preparar este ZIP.
+- No se incluyen ZIPs de paquetes anteriores, capturas de pantalla ni copias (1)/(2), porque son duplicados.
+
+RECOMENDACION PARA GITHUB:
+- Separa luego los archivos por carpetas raw/processed/reference del repositorio ya existente.
+- No subas este ZIP monolitico ni los GeoPackage nacionales grandes directamente al repositorio; elige archivos necesarios.
+- Conserva el inventario para conocer procedencia y estado de cada fichero.
