@@ -1,0 +1,23 @@
+# CU01 - ¿En qué municipios se registran más accidentes?
+# Accidentes, fallecidos y tasa de accidentes por 10.000 habitantes (población INE del mismo año).
+# Los accidentes en municipios de menos de 5.000 hab. no tienen municipio y no aparecen aquí.
+PREFIX schema: <https://schema.org/>
+
+SELECT ?municipio ?anio (COUNT(?accidente) AS ?accidentes) (SUM(?fallecidos) AS ?total_fallecidos)
+       ?poblacion (ROUND(10000 * COUNT(?accidente) / ?poblacion * 100) / 100 AS ?accidentes_por_10000_hab)
+WHERE {
+  ?accidente a schema:Event ;
+             schema:startDate ?fecha ;
+             schema:location/schema:containedInPlace ?m ;
+             schema:additionalProperty [ schema:propertyID "TOTAL_MU30DF" ; schema:value ?fallecidos ] .
+  ?m a schema:City ; schema:name ?municipio .
+  BIND(SUBSTR(STR(?fecha), 1, 4) AS ?anio)
+  ?obs schema:observationAbout ?m ;
+       schema:variableMeasured "POBLACION_TOTAL" ;
+       schema:observationDate ?fecha_pob ;
+       schema:value ?poblacion .
+  FILTER(SUBSTR(STR(?fecha_pob), 1, 4) = ?anio)
+}
+GROUP BY ?municipio ?anio ?poblacion
+ORDER BY DESC(?accidentes)
+LIMIT 20

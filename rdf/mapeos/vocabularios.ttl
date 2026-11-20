@@ -1,0 +1,507 @@
+@prefix condicion-firme: <https://ximsig.github.io/accidentes-alicante-dw/voc/condicion-firme/> .
+@prefix condicion-iluminacion: <https://ximsig.github.io/accidentes-alicante-dw/voc/condicion-iluminacion/> .
+@prefix condicion-meteo: <https://ximsig.github.io/accidentes-alicante-dw/voc/condicion-meteo/> .
+@prefix condicion-niebla: <https://ximsig.github.io/accidentes-alicante-dw/voc/condicion-niebla/> .
+@prefix condicion-viento: <https://ximsig.github.io/accidentes-alicante-dw/voc/condicion-viento/> .
+@prefix schema: <https://schema.org/> .
+@prefix tipo-accidente: <https://ximsig.github.io/accidentes-alicante-dw/voc/tipo-accidente/> .
+@prefix tipo-via: <https://ximsig.github.io/accidentes-alicante-dw/voc/tipo-via/> .
+@prefix titularidad-via: <https://ximsig.github.io/accidentes-alicante-dw/voc/titularidad-via/> .
+@prefix voc: <https://ximsig.github.io/accidentes-alicante-dw/voc/> .
+@prefix zona: <https://ximsig.github.io/accidentes-alicante-dw/voc/zona/> .
+@prefix zona-agrupada: <https://ximsig.github.io/accidentes-alicante-dw/voc/zona-agrupada/> .
+
+condicion-firme:1 a schema:DefinedTerm ;
+    schema:inDefinedTermSet voc:condicion-firme ;
+    schema:name "Seco y limpio"@es ;
+    schema:termCode "1" .
+
+condicion-firme:2 a schema:DefinedTerm ;
+    schema:inDefinedTermSet voc:condicion-firme ;
+    schema:name "Con barro o gravilla suelta"@es ;
+    schema:termCode "2" .
+
+condicion-firme:3 a schema:DefinedTerm ;
+    schema:inDefinedTermSet voc:condicion-firme ;
+    schema:name "Mojado"@es ;
+    schema:termCode "3" .
+
+condicion-firme:4 a schema:DefinedTerm ;
+    schema:inDefinedTermSet voc:condicion-firme ;
+    schema:name "Muy encharcado o inundado"@es ;
+    schema:termCode "4" .
+
+condicion-firme:5 a schema:DefinedTerm ;
+    schema:inDefinedTermSet voc:condicion-firme ;
+    schema:name "Con hielo"@es ;
+    schema:termCode "5" .
+
+condicion-firme:6 a schema:DefinedTerm ;
+    schema:inDefinedTermSet voc:condicion-firme ;
+    schema:name "Con nieve"@es ;
+    schema:termCode "6" .
+
+condicion-firme:7 a schema:DefinedTerm ;
+    schema:inDefinedTermSet voc:condicion-firme ;
+    schema:name "Con aceite"@es ;
+    schema:termCode "7" .
+
+condicion-firme:8 a schema:DefinedTerm ;
+    schema:inDefinedTermSet voc:condicion-firme ;
+    schema:name "Otra"@es ;
+    schema:termCode "8" .
+
+condicion-firme:9 a schema:DefinedTerm ;
+    schema:inDefinedTermSet voc:condicion-firme ;
+    schema:name "Se desconoce"@es ;
+    schema:termCode "9" .
+
+condicion-firme:999 a schema:DefinedTerm ;
+    schema:inDefinedTermSet voc:condicion-firme ;
+    schema:name "Sin especificar"@es ;
+    schema:termCode "999" .
+
+condicion-iluminacion:1 a schema:DefinedTerm ;
+    schema:inDefinedTermSet voc:condicion-iluminacion ;
+    schema:name "Luz del día natural, solar"@es ;
+    schema:termCode "1" .
+
+condicion-iluminacion:2 a schema:DefinedTerm ;
+    schema:inDefinedTermSet voc:condicion-iluminacion ;
+    schema:name "Amanecer o atardecer, sin luz artificial"@es ;
+    schema:termCode "2" .
+
+condicion-iluminacion:3 a schema:DefinedTerm ;
+    schema:inDefinedTermSet voc:condicion-iluminacion ;
+    schema:name "Amanecer o atardecer, con luz artificial"@es ;
+    schema:termCode "3" .
+
+condicion-iluminacion:4 a schema:DefinedTerm ;
+    schema:inDefinedTermSet voc:condicion-iluminacion ;
+    schema:name "Sin luz natural y con iluminación artificial encendida"@es ;
+    schema:termCode "4" .
+
+condicion-iluminacion:5 a schema:DefinedTerm ;
+    schema:inDefinedTermSet voc:condicion-iluminacion ;
+    schema:name "Sin luz natural y con iluminación artificial no encendida"@es ;
+    schema:termCode "5" .
+
+condicion-iluminacion:6 a schema:DefinedTerm ;
+    schema:inDefinedTermSet voc:condicion-iluminacion ;
+    schema:name "Sin luz natural ni artificial"@es ;
+    schema:termCode "6" .
+
+condicion-iluminacion:999 a schema:DefinedTerm ;
+    schema:inDefinedTermSet voc:condicion-iluminacion ;
+    schema:name "Sin especificar"@es ;
+    schema:termCode "999" .
+
+condicion-meteo:1 a schema:DefinedTerm ;
+    schema:inDefinedTermSet voc:condicion-meteo ;
+    schema:name "Despejado"@es ;
+    schema:termCode "1" .
+
+condicion-meteo:2 a schema:DefinedTerm ;
+    schema:inDefinedTermSet voc:condicion-meteo ;
+    schema:name "Nublado"@es ;
+    schema:termCode "2" .
+
+condicion-meteo:3 a schema:DefinedTerm ;
+    schema:inDefinedTermSet voc:condicion-meteo ;
+    schema:name "Lluvia débil"@es ;
+    schema:termCode "3" .
+
+condicion-meteo:4 a schema:DefinedTerm ;
+    schema:inDefinedTermSet voc:condicion-meteo ;
+    schema:name "Lluvia fuerte"@es ;
+    schema:termCode "4" .
+
+condicion-meteo:5 a schema:DefinedTerm ;
+    schema:inDefinedTermSet voc:condicion-meteo ;
+    schema:name "Granizando"@es ;
+    schema:termCode "5" .
+
+condicion-meteo:6 a schema:DefinedTerm ;
+    schema:inDefinedTermSet voc:condicion-meteo ;
+    schema:name "Nevando"@es ;
+    schema:termCode "6" .
+
+condicion-meteo:7 a schema:DefinedTerm ;
+    schema:inDefinedTermSet voc:condicion-meteo ;
+    schema:name "Se desconoce"@es ;
+    schema:termCode "7" .
+
+condicion-meteo:999 a schema:DefinedTerm ;
+    schema:inDefinedTermSet voc:condicion-meteo ;
+    schema:name "Sin especificar"@es ;
+    schema:termCode "999" .
+
+condicion-niebla:1 a schema:DefinedTerm ;
+    schema:inDefinedTermSet voc:condicion-niebla ;
+    schema:name "Niebla ligera"@es ;
+    schema:termCode "1" .
+
+condicion-niebla:2 a schema:DefinedTerm ;
+    schema:inDefinedTermSet voc:condicion-niebla ;
+    schema:name "Niebla intensa"@es ;
+    schema:termCode "2" .
+
+voc:condicion-viento a schema:DefinedTermSet ;
+    schema:hasDefinedTerm condicion-viento:1 ;
+    schema:identifier "CONDICION_VIENTO" ;
+    schema:isBasedOn <https://www.dgt.es/export/sites/web-DGT/.galleries/downloads/dgt-en-cifras/24h/Diccionario_Tabla_Accidentes.xlsx> ;
+    schema:name "Viento"@es .
+
+condicion-viento:1 a schema:DefinedTerm ;
+    schema:inDefinedTermSet voc:condicion-viento ;
+    schema:name "Viento fuerte"@es ;
+    schema:termCode "1" .
+
+tipo-accidente:1 a schema:DefinedTerm ;
+    schema:inDefinedTermSet voc:tipo-accidente ;
+    schema:name "Frontal"@es ;
+    schema:termCode "1" .
+
+tipo-accidente:10 a schema:DefinedTerm ;
+    schema:inDefinedTermSet voc:tipo-accidente ;
+    schema:name "Caída"@es ;
+    schema:termCode "10" .
+
+tipo-accidente:11 a schema:DefinedTerm ;
+    schema:inDefinedTermSet voc:tipo-accidente ;
+    schema:name "Sólo salida de la vía"@es ;
+    schema:termCode "11" .
+
+tipo-accidente:12 a schema:DefinedTerm ;
+    schema:inDefinedTermSet voc:tipo-accidente ;
+    schema:name "Salida de la vía por la izquierda con colisión"@es ;
+    schema:termCode "12" .
+
+tipo-accidente:13 a schema:DefinedTerm ;
+    schema:inDefinedTermSet voc:tipo-accidente ;
+    schema:name "Salida de la vía por la izquierda con despeñamiento"@es ;
+    schema:termCode "13" .
+
+tipo-accidente:14 a schema:DefinedTerm ;
+    schema:inDefinedTermSet voc:tipo-accidente ;
+    schema:name "Salida de la vía por la izquierda con vuelco"@es ;
+    schema:termCode "14" .
+
+tipo-accidente:15 a schema:DefinedTerm ;
+    schema:inDefinedTermSet voc:tipo-accidente ;
+    schema:name "Salida de la vía por la izquierda, otro tipo"@es ;
+    schema:termCode "15" .
+
+tipo-accidente:16 a schema:DefinedTerm ;
+    schema:inDefinedTermSet voc:tipo-accidente ;
+    schema:name "Salida de la vía por la derecha con colisión"@es ;
+    schema:termCode "16" .
+
+tipo-accidente:17 a schema:DefinedTerm ;
+    schema:inDefinedTermSet voc:tipo-accidente ;
+    schema:name "Salida de la vía por la derecha con despeñamiento"@es ;
+    schema:termCode "17" .
+
+tipo-accidente:18 a schema:DefinedTerm ;
+    schema:inDefinedTermSet voc:tipo-accidente ;
+    schema:name "Salida de la vía por la derecha con vuelco"@es ;
+    schema:termCode "18" .
+
+tipo-accidente:19 a schema:DefinedTerm ;
+    schema:inDefinedTermSet voc:tipo-accidente ;
+    schema:name "Salida de la vía por la derecha otro tipo"@es ;
+    schema:termCode "19" .
+
+tipo-accidente:2 a schema:DefinedTerm ;
+    schema:inDefinedTermSet voc:tipo-accidente ;
+    schema:name "Fronto-lateral"@es ;
+    schema:termCode "2" .
+
+tipo-accidente:20 a schema:DefinedTerm ;
+    schema:inDefinedTermSet voc:tipo-accidente ;
+    schema:name "Otro tipo de accidente"@es ;
+    schema:termCode "20" .
+
+tipo-accidente:3 a schema:DefinedTerm ;
+    schema:inDefinedTermSet voc:tipo-accidente ;
+    schema:name "Lateral"@es ;
+    schema:termCode "3" .
+
+tipo-accidente:4 a schema:DefinedTerm ;
+    schema:inDefinedTermSet voc:tipo-accidente ;
+    schema:name "Por alcance"@es ;
+    schema:termCode "4" .
+
+tipo-accidente:5 a schema:DefinedTerm ;
+    schema:inDefinedTermSet voc:tipo-accidente ;
+    schema:name "Múltiple o en caravana"@es ;
+    schema:termCode "5" .
+
+tipo-accidente:6 a schema:DefinedTerm ;
+    schema:inDefinedTermSet voc:tipo-accidente ;
+    schema:name "Colisión contra obstáculo o elemento de la vía"@es ;
+    schema:termCode "6" .
+
+tipo-accidente:7 a schema:DefinedTerm ;
+    schema:inDefinedTermSet voc:tipo-accidente ;
+    schema:name "Atropello a personas"@es ;
+    schema:termCode "7" .
+
+tipo-accidente:8 a schema:DefinedTerm ;
+    schema:inDefinedTermSet voc:tipo-accidente ;
+    schema:name "Atropello a animales"@es ;
+    schema:termCode "8" .
+
+tipo-accidente:9 a schema:DefinedTerm ;
+    schema:inDefinedTermSet voc:tipo-accidente ;
+    schema:name "Vuelco"@es ;
+    schema:termCode "9" .
+
+tipo-via:1 a schema:DefinedTerm ;
+    schema:inDefinedTermSet voc:tipo-via ;
+    schema:name "Autopista de peaje"@es ;
+    schema:termCode "1" .
+
+tipo-via:10 a schema:DefinedTerm ;
+    schema:inDefinedTermSet voc:tipo-via ;
+    schema:name "Camino vecinal"@es ;
+    schema:termCode "10" .
+
+tipo-via:11 a schema:DefinedTerm ;
+    schema:inDefinedTermSet voc:tipo-via ;
+    schema:name "Recinto delimitado"@es ;
+    schema:termCode "11" .
+
+tipo-via:12 a schema:DefinedTerm ;
+    schema:inDefinedTermSet voc:tipo-via ;
+    schema:name "Vía ciclista"@es ;
+    schema:termCode "12" .
+
+tipo-via:13 a schema:DefinedTerm ;
+    schema:inDefinedTermSet voc:tipo-via ;
+    schema:name "Senda ciclable"@es ;
+    schema:termCode "13" .
+
+tipo-via:14 a schema:DefinedTerm ;
+    schema:inDefinedTermSet voc:tipo-via ;
+    schema:name "Otro"@es ;
+    schema:termCode "14" .
+
+tipo-via:2 a schema:DefinedTerm ;
+    schema:inDefinedTermSet voc:tipo-via ;
+    schema:name "Autopista libre"@es ;
+    schema:termCode "2" .
+
+tipo-via:3 a schema:DefinedTerm ;
+    schema:inDefinedTermSet voc:tipo-via ;
+    schema:name "Autovía"@es ;
+    schema:termCode "3" .
+
+tipo-via:4 a schema:DefinedTerm ;
+    schema:inDefinedTermSet voc:tipo-via ;
+    schema:name "Vía para automóviles"@es ;
+    schema:termCode "4" .
+
+tipo-via:5 a schema:DefinedTerm ;
+    schema:inDefinedTermSet voc:tipo-via ;
+    schema:name "Carretera Convencional de doble calzada"@es ;
+    schema:termCode "5" .
+
+tipo-via:6 a schema:DefinedTerm ;
+    schema:inDefinedTermSet voc:tipo-via ;
+    schema:name "Carretera Convencional de calzada única"@es ;
+    schema:termCode "6" .
+
+tipo-via:7 a schema:DefinedTerm ;
+    schema:inDefinedTermSet voc:tipo-via ;
+    schema:name "Vía de servicio"@es ;
+    schema:termCode "7" .
+
+tipo-via:8 a schema:DefinedTerm ;
+    schema:inDefinedTermSet voc:tipo-via ;
+    schema:name "Ramal de enlace"@es ;
+    schema:termCode "8" .
+
+tipo-via:9 a schema:DefinedTerm ;
+    schema:inDefinedTermSet voc:tipo-via ;
+    schema:name "Calle"@es ;
+    schema:termCode "9" .
+
+titularidad-via:1 a schema:DefinedTerm ;
+    schema:inDefinedTermSet voc:titularidad-via ;
+    schema:name "Estatal"@es ;
+    schema:termCode "1" .
+
+titularidad-via:2 a schema:DefinedTerm ;
+    schema:inDefinedTermSet voc:titularidad-via ;
+    schema:name "Autonómica"@es ;
+    schema:termCode "2" .
+
+titularidad-via:3 a schema:DefinedTerm ;
+    schema:inDefinedTermSet voc:titularidad-via ;
+    schema:name "Provincial, Cabildo/Consell"@es ;
+    schema:termCode "3" .
+
+titularidad-via:4 a schema:DefinedTerm ;
+    schema:inDefinedTermSet voc:titularidad-via ;
+    schema:name "Municipal"@es ;
+    schema:termCode "4" .
+
+titularidad-via:5 a schema:DefinedTerm ;
+    schema:inDefinedTermSet voc:titularidad-via ;
+    schema:name "Otra"@es ;
+    schema:termCode "5" .
+
+titularidad-via:999 a schema:DefinedTerm ;
+    schema:inDefinedTermSet voc:titularidad-via ;
+    schema:name "Sin especificar"@es ;
+    schema:termCode "999" .
+
+zona-agrupada:1 a schema:DefinedTerm ;
+    schema:inDefinedTermSet voc:zona-agrupada ;
+    schema:name "Vías interurbanas"@es ;
+    schema:termCode "1" .
+
+zona-agrupada:2 a schema:DefinedTerm ;
+    schema:inDefinedTermSet voc:zona-agrupada ;
+    schema:name "Vías urbanas"@es ;
+    schema:termCode "2" .
+
+zona:1 a schema:DefinedTerm ;
+    schema:inDefinedTermSet voc:zona ;
+    schema:name "Carretera"@es ;
+    schema:termCode "1" .
+
+zona:2 a schema:DefinedTerm ;
+    schema:inDefinedTermSet voc:zona ;
+    schema:name "Travesía"@es ;
+    schema:termCode "2" .
+
+zona:3 a schema:DefinedTerm ;
+    schema:inDefinedTermSet voc:zona ;
+    schema:name "Calle"@es ;
+    schema:termCode "3" .
+
+zona:4 a schema:DefinedTerm ;
+    schema:inDefinedTermSet voc:zona ;
+    schema:name "Autopista o autovía urbana"@es ;
+    schema:termCode "4" .
+
+voc:condicion-niebla a schema:DefinedTermSet ;
+    schema:hasDefinedTerm condicion-niebla:1,
+        condicion-niebla:2 ;
+    schema:identifier "CONDICION_NIEBLA" ;
+    schema:isBasedOn <https://www.dgt.es/export/sites/web-DGT/.galleries/downloads/dgt-en-cifras/24h/Diccionario_Tabla_Accidentes.xlsx> ;
+    schema:name "Niebla"@es .
+
+voc:zona-agrupada a schema:DefinedTermSet ;
+    schema:hasDefinedTerm zona-agrupada:1,
+        zona-agrupada:2 ;
+    schema:identifier "ZONA_AGRUPADA" ;
+    schema:isBasedOn <https://www.dgt.es/export/sites/web-DGT/.galleries/downloads/dgt-en-cifras/24h/Diccionario_Tabla_Accidentes.xlsx> ;
+    schema:name "Zona agrupada (urbana / interurbana)"@es .
+
+voc:zona a schema:DefinedTermSet ;
+    schema:hasDefinedTerm zona:1,
+        zona:2,
+        zona:3,
+        zona:4 ;
+    schema:identifier "ZONA" ;
+    schema:isBasedOn <https://www.dgt.es/export/sites/web-DGT/.galleries/downloads/dgt-en-cifras/24h/Diccionario_Tabla_Accidentes.xlsx> ;
+    schema:name "Zona de la vía"@es .
+
+voc:titularidad-via a schema:DefinedTermSet ;
+    schema:hasDefinedTerm titularidad-via:1,
+        titularidad-via:2,
+        titularidad-via:3,
+        titularidad-via:4,
+        titularidad-via:5,
+        titularidad-via:999 ;
+    schema:identifier "TITULARIDAD_VIA" ;
+    schema:isBasedOn <https://www.dgt.es/export/sites/web-DGT/.galleries/downloads/dgt-en-cifras/24h/Diccionario_Tabla_Accidentes.xlsx> ;
+    schema:name "Titularidad de la vía"@es .
+
+voc:condicion-iluminacion a schema:DefinedTermSet ;
+    schema:hasDefinedTerm condicion-iluminacion:1,
+        condicion-iluminacion:2,
+        condicion-iluminacion:3,
+        condicion-iluminacion:4,
+        condicion-iluminacion:5,
+        condicion-iluminacion:6,
+        condicion-iluminacion:999 ;
+    schema:identifier "CONDICION_ILUMINACION" ;
+    schema:isBasedOn <https://www.dgt.es/export/sites/web-DGT/.galleries/downloads/dgt-en-cifras/24h/Diccionario_Tabla_Accidentes.xlsx> ;
+    schema:name "Condición de iluminación"@es .
+
+voc:condicion-meteo a schema:DefinedTermSet ;
+    schema:hasDefinedTerm condicion-meteo:1,
+        condicion-meteo:2,
+        condicion-meteo:3,
+        condicion-meteo:4,
+        condicion-meteo:5,
+        condicion-meteo:6,
+        condicion-meteo:7,
+        condicion-meteo:999 ;
+    schema:identifier "CONDICION_METEO" ;
+    schema:isBasedOn <https://www.dgt.es/export/sites/web-DGT/.galleries/downloads/dgt-en-cifras/24h/Diccionario_Tabla_Accidentes.xlsx> ;
+    schema:name "Condición meteorológica"@es .
+
+voc:condicion-firme a schema:DefinedTermSet ;
+    schema:hasDefinedTerm condicion-firme:1,
+        condicion-firme:2,
+        condicion-firme:3,
+        condicion-firme:4,
+        condicion-firme:5,
+        condicion-firme:6,
+        condicion-firme:7,
+        condicion-firme:8,
+        condicion-firme:9,
+        condicion-firme:999 ;
+    schema:identifier "CONDICION_FIRME" ;
+    schema:isBasedOn <https://www.dgt.es/export/sites/web-DGT/.galleries/downloads/dgt-en-cifras/24h/Diccionario_Tabla_Accidentes.xlsx> ;
+    schema:name "Estado del firme"@es .
+
+voc:tipo-via a schema:DefinedTermSet ;
+    schema:hasDefinedTerm tipo-via:1,
+        tipo-via:10,
+        tipo-via:11,
+        tipo-via:12,
+        tipo-via:13,
+        tipo-via:14,
+        tipo-via:2,
+        tipo-via:3,
+        tipo-via:4,
+        tipo-via:5,
+        tipo-via:6,
+        tipo-via:7,
+        tipo-via:8,
+        tipo-via:9 ;
+    schema:identifier "TIPO_VIA" ;
+    schema:isBasedOn <https://www.dgt.es/export/sites/web-DGT/.galleries/downloads/dgt-en-cifras/24h/Diccionario_Tabla_Accidentes.xlsx> ;
+    schema:name "Tipo de vía"@es .
+
+voc:tipo-accidente a schema:DefinedTermSet ;
+    schema:hasDefinedTerm tipo-accidente:1,
+        tipo-accidente:10,
+        tipo-accidente:11,
+        tipo-accidente:12,
+        tipo-accidente:13,
+        tipo-accidente:14,
+        tipo-accidente:15,
+        tipo-accidente:16,
+        tipo-accidente:17,
+        tipo-accidente:18,
+        tipo-accidente:19,
+        tipo-accidente:2,
+        tipo-accidente:20,
+        tipo-accidente:3,
+        tipo-accidente:4,
+        tipo-accidente:5,
+        tipo-accidente:6,
+        tipo-accidente:7,
+        tipo-accidente:8,
+        tipo-accidente:9 ;
+    schema:identifier "TIPO_ACCIDENTE" ;
+    schema:isBasedOn <https://www.dgt.es/export/sites/web-DGT/.galleries/downloads/dgt-en-cifras/24h/Diccionario_Tabla_Accidentes.xlsx> ;
+    schema:name "Tipo de accidente"@es .
+

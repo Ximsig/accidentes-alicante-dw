@@ -1,0 +1,15 @@
+# CU03 - ¿Hay diferencias en la gravedad según las condiciones meteorológicas?
+# Usa la condición meteorológica registrada por la DGT en cada accidente.
+PREFIX schema: <https://schema.org/>
+
+SELECT ?condicion (COUNT(?accidente) AS ?accidentes) (SUM(?fallecidos) AS ?total_fallecidos)
+       (SUM(?mortal) AS ?accidentes_mortales)
+       (ROUND(10000 * SUM(?mortal) / COUNT(?accidente)) / 100 AS ?pct_mortales)
+WHERE {
+  ?accidente a schema:Event ;
+             schema:additionalProperty [ schema:propertyID "CONDICION_METEO" ; schema:value ?condicion ] ,
+                                       [ schema:propertyID "TOTAL_MU30DF" ; schema:value ?fallecidos ] .
+  BIND(IF(?fallecidos > 0, 1, 0) AS ?mortal)
+}
+GROUP BY ?condicion
+ORDER BY DESC(?accidentes)

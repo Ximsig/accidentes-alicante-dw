@@ -1,0 +1,14 @@
+zona,iluminacion,accidentes,total_fallecidos
+Vías interurbanas,"Luz del día natural, solar",1983,47
+Vías interurbanas,Sin luz natural ni artificial,463,30
+Vías interurbanas,Sin luz natural y con iluminación artificial encendida,151,4
+Vías interurbanas,"Amanecer o atardecer, sin luz artificial",139,1
+Vías interurbanas,Sin luz natural y con iluminación artificial no encendida,52,3
+Vías interurbanas,"Amanecer o atardecer, con luz artificial",29,0
+Vías urbanas,"Luz del día natural, solar",3618,27
+Vías urbanas,Sin luz natural y con iluminación artificial encendida,805,12
+Vías urbanas,"Amanecer o atardecer, con luz artificial",207,2
+Vías urbanas,"Amanecer o atardecer, sin luz artificial",117,0
+Vías urbanas,Sin luz natural ni artificial,39,1
+Vías urbanas,Sin luz natural y con iluminación artificial no encendida,38,0
+Vías urbanas,Sin especificar,4,0

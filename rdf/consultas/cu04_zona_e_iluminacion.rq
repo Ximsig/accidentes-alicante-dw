@@ -1,0 +1,12 @@
+# CU04 - ¿Cómo varía la accidentalidad entre vías urbanas e interurbanas y según la iluminación?
+PREFIX schema: <https://schema.org/>
+
+SELECT ?zona ?iluminacion (COUNT(?accidente) AS ?accidentes) (SUM(?fallecidos) AS ?total_fallecidos)
+WHERE {
+  ?accidente a schema:Event ;
+             schema:location [ schema:additionalProperty [ schema:propertyID "ZONA_AGRUPADA" ; schema:value ?zona ] ] ;
+             schema:additionalProperty [ schema:propertyID "CONDICION_ILUMINACION" ; schema:value ?iluminacion ] ,
+                                       [ schema:propertyID "TOTAL_MU30DF" ; schema:value ?fallecidos ] .
+}
+GROUP BY ?zona ?iluminacion
+ORDER BY ?zona DESC(?accidentes)

@@ -1,0 +1,22 @@
+# Accidentes de cada mes junto a la lluvia registrada por AEMET en la estación de Alicante (8025)
+# y la precipitación normal de ese mes (1991-2020). Complementa el CU03.
+# El enlace es por año-mes: la DGT no publica el día del accidente.
+PREFIX schema: <https://schema.org/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX estacion: <https://ximsig.github.io/accidentes-alicante-dw/id/estacion/>
+
+SELECT ?mes (COUNT(?accidente) AS ?accidentes) ?precipitacion_mm ?precipitacion_normal_mm ?dias_lluvia
+WHERE {
+  ?accidente a schema:Event ; schema:startDate ?mes .
+  ?obs schema:observationAbout estacion:8025 ;
+       schema:observationDate ?mes ;
+       schema:additionalProperty [ schema:propertyID "PRECIPITACION_MENSUAL" ; schema:value ?precipitacion_mm ] .
+  OPTIONAL { ?obs schema:additionalProperty [ schema:propertyID "DIAS_LLUVIA" ; schema:value ?dias_lluvia ] }
+  ?normal schema:observationAbout estacion:8025 ;
+          schema:observationPeriod "1991/2020" ;
+          schema:additionalProperty [ schema:propertyID "MES" ; schema:value ?num_mes ] ,
+                                    [ schema:propertyID "PRECIPITACION_MEDIA_HISTORICA" ; schema:value ?precipitacion_normal_mm ] .
+  FILTER(xsd:integer(SUBSTR(STR(?mes), 6, 2)) = ?num_mes)
+}
+GROUP BY ?mes ?precipitacion_mm ?precipitacion_normal_mm ?dias_lluvia
+ORDER BY ?mes
