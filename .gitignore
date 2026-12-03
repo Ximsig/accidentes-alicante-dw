@@ -36,3 +36,7 @@ desktop.ini
 .vscode/
 .idea/
 *.swp
+
+# Datos intermedios generados por Pentaho
+/data/interim/*
+!/data/interim/.gitkeep
