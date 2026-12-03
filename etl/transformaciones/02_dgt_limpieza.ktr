@@ -2,7 +2,7 @@
 <transformation>
   <info>
     <name>02_dgt_limpieza</name>
-    <description>Extraccion previa DGT Alicante: normalizacion, validacion, auditoria de duplicados y perfilado no destructivo de campos seleccionados.</description>
+    <description>DGT Alicante 2023-2024: normalizacion, etiquetado de valores especiales, validaciones, auditoria de duplicados y perfil completo de calidad; sin imputacion ni eliminacion injustificada.</description>
     <extended_description />
     <trans_version />
     <trans_type>Normal</trans_type>
@@ -449,7 +449,7 @@
     </hop>
     <hop>
       <from>NORMALIZAR_TIPOS_DGT</from>
-      <to>VALIDAR_DATOS_DGT</to>
+      <to>ETIQUETAR_CALIDAD_DGT</to>
       <enabled>Y</enabled>
     </hop>
     <hop>
@@ -495,6 +495,11 @@
     <hop>
       <from>CONTAR_VALORES_CALIDAD</from>
       <to>CSV_PERFIL_CALIDAD</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>ETIQUETAR_CALIDAD_DGT</from>
+      <to>VALIDAR_DATOS_DGT</to>
       <enabled>Y</enabled>
     </hop>
   </order>
@@ -2576,6 +2581,149 @@
         <precision>-1</precision>
       </field>
       <field>
+        <name>MUNICIPIO_ESTADO_DATO</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group />
+        <nullif />
+        <ifnull />
+        <trim_type>none</trim_type>
+        <length>50</length>
+        <precision>-1</precision>
+      </field>
+      <field>
+        <name>METEO_ESTADO_DATO</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group />
+        <nullif />
+        <ifnull />
+        <trim_type>none</trim_type>
+        <length>50</length>
+        <precision>-1</precision>
+      </field>
+      <field>
+        <name>FIRME_ESTADO_DATO</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group />
+        <nullif />
+        <ifnull />
+        <trim_type>none</trim_type>
+        <length>50</length>
+        <precision>-1</precision>
+      </field>
+      <field>
+        <name>ILUMINACION_ESTADO_DATO</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group />
+        <nullif />
+        <ifnull />
+        <trim_type>none</trim_type>
+        <length>50</length>
+        <precision>-1</precision>
+      </field>
+      <field>
+        <name>VISIBILIDAD_ESTADO_DATO</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group />
+        <nullif />
+        <ifnull />
+        <trim_type>none</trim_type>
+        <length>50</length>
+        <precision>-1</precision>
+      </field>
+      <field>
+        <name>PRIORI_AGENTE_ESTADO_DATO</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group />
+        <nullif />
+        <ifnull />
+        <trim_type>none</trim_type>
+        <length>50</length>
+        <precision>-1</precision>
+      </field>
+      <field>
+        <name>PRIORI_NORMA_ESTADO_DATO</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group />
+        <nullif />
+        <ifnull />
+        <trim_type>none</trim_type>
+        <length>50</length>
+        <precision>-1</precision>
+      </field>
+      <field>
+        <name>VIENTO_ESTADO_DATO</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group />
+        <nullif />
+        <ifnull />
+        <trim_type>none</trim_type>
+        <length>50</length>
+        <precision>-1</precision>
+      </field>
+      <field>
+        <name>NIEBLA_ESTADO_DATO</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group />
+        <nullif />
+        <ifnull />
+        <trim_type>none</trim_type>
+        <length>50</length>
+        <precision>-1</precision>
+      </field>
+      <field>
+        <name>ISLA_ESTADO_DATO</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group />
+        <nullif />
+        <ifnull />
+        <trim_type>none</trim_type>
+        <length>50</length>
+        <precision>-1</precision>
+      </field>
+      <field>
+        <name>CARRETERA_ESTADO_DATO</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group />
+        <nullif />
+        <ifnull />
+        <trim_type>none</trim_type>
+        <length>50</length>
+        <precision>-1</precision>
+      </field>
+      <field>
         <name>num_errores</name>
         <type>Integer</type>
         <format />
@@ -3556,6 +3704,149 @@
         <length>-1</length>
         <precision>-1</precision>
       </field>
+      <field>
+        <name>MUNICIPIO_ESTADO_DATO</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group />
+        <nullif />
+        <ifnull />
+        <trim_type>none</trim_type>
+        <length>50</length>
+        <precision>-1</precision>
+      </field>
+      <field>
+        <name>METEO_ESTADO_DATO</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group />
+        <nullif />
+        <ifnull />
+        <trim_type>none</trim_type>
+        <length>50</length>
+        <precision>-1</precision>
+      </field>
+      <field>
+        <name>FIRME_ESTADO_DATO</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group />
+        <nullif />
+        <ifnull />
+        <trim_type>none</trim_type>
+        <length>50</length>
+        <precision>-1</precision>
+      </field>
+      <field>
+        <name>ILUMINACION_ESTADO_DATO</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group />
+        <nullif />
+        <ifnull />
+        <trim_type>none</trim_type>
+        <length>50</length>
+        <precision>-1</precision>
+      </field>
+      <field>
+        <name>VISIBILIDAD_ESTADO_DATO</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group />
+        <nullif />
+        <ifnull />
+        <trim_type>none</trim_type>
+        <length>50</length>
+        <precision>-1</precision>
+      </field>
+      <field>
+        <name>PRIORI_AGENTE_ESTADO_DATO</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group />
+        <nullif />
+        <ifnull />
+        <trim_type>none</trim_type>
+        <length>50</length>
+        <precision>-1</precision>
+      </field>
+      <field>
+        <name>PRIORI_NORMA_ESTADO_DATO</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group />
+        <nullif />
+        <ifnull />
+        <trim_type>none</trim_type>
+        <length>50</length>
+        <precision>-1</precision>
+      </field>
+      <field>
+        <name>VIENTO_ESTADO_DATO</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group />
+        <nullif />
+        <ifnull />
+        <trim_type>none</trim_type>
+        <length>50</length>
+        <precision>-1</precision>
+      </field>
+      <field>
+        <name>NIEBLA_ESTADO_DATO</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group />
+        <nullif />
+        <ifnull />
+        <trim_type>none</trim_type>
+        <length>50</length>
+        <precision>-1</precision>
+      </field>
+      <field>
+        <name>ISLA_ESTADO_DATO</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group />
+        <nullif />
+        <ifnull />
+        <trim_type>none</trim_type>
+        <length>50</length>
+        <precision>-1</precision>
+      </field>
+      <field>
+        <name>CARRETERA_ESTADO_DATO</name>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal>.</decimal>
+        <group />
+        <nullif />
+        <ifnull />
+        <trim_type>none</trim_type>
+        <length>50</length>
+        <precision>-1</precision>
+      </field>
     </fields>
     <attributes />
     <cluster_schema />
@@ -4106,6 +4397,151 @@
     <GUI>
       <xloc>1010</xloc>
       <yloc>565</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>ETIQUETAR_CALIDAD_DGT</name>
+    <type>ScriptValueMod</type>
+    <description>Etiquetado no destructivo de calidad, siguiendo el diccionario DGT.</description>
+    <distribute>Y</distribute>
+    <custom_distribution />
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <compatible>N</compatible>
+    <optimizationLevel>9</optimizationLevel>
+    <jsScripts>
+      <jsScript>
+        <jsScript_type>0</jsScript_type>
+        <jsScript_name>Etiquetas calidad DGT</jsScript_name>
+        <jsScript_script>// ETL DGT Alicante 2023-2024. Indicadores derivados, sin alterar los 73 campos fuente.
+// Los campos que llegan del CSV conservan sus códigos originales como texto.
+function txt(v) {
+  if (v == null) { return ""; }
+  return String(v).replace(/^\s+|\s+$/g, "");
+}
+function missing(v) { return txt(v).length == 0; }
+function isCode(v, code) {
+  var x = txt(v);
+  return x == code || x == code + ",0" || x == code + ".0";
+}
+function observed(v) { return missing(v) ? "NO_INFORMADO" : "INFORMADO"; }
+var MUNICIPIO_ESTADO_DATO = missing(COD_MUNICIPIO) ? "NO_INFORMADO" : (txt(COD_MUNICIPIO) == "00000" ? "MUNICIPIO_AGRUPADO" : "IDENTIFICADO");
+var METEO_ESTADO_DATO = missing(CONDICION_METEO) ? "NO_INFORMADO" : (isCode(CONDICION_METEO,"999") ? "SIN_ESPECIFICAR" : (isCode(CONDICION_METEO,"7") ? "DESCONOCIDO" : "INFORMADO"));
+var FIRME_ESTADO_DATO = missing(CONDICION_FIRME) ? "NO_INFORMADO" : (isCode(CONDICION_FIRME,"999") ? "SIN_ESPECIFICAR" : (isCode(CONDICION_FIRME,"9") ? "DESCONOCIDO" : "INFORMADO"));
+var ILUMINACION_ESTADO_DATO = missing(CONDICION_ILUMINACION) ? "NO_INFORMADO" : (isCode(CONDICION_ILUMINACION,"999") ? "SIN_ESPECIFICAR" : "INFORMADO");
+var VISIBILIDAD_ESTADO_DATO = missing(VISIB_RESTRINGIDA_POR) ? "NO_INFORMADO" : (isCode(VISIB_RESTRINGIDA_POR,"999") ? "SIN_ESPECIFICAR" : (isCode(VISIB_RESTRINGIDA_POR,"18") ? "DESCONOCIDO" : "INFORMADO"));
+var PRIORI_AGENTE_ESTADO_DATO = missing(PRIORI_AGENTE) ? "NO_INFORMADO" : (isCode(PRIORI_AGENTE,"999") ? "SIN_ESPECIFICAR" : "INFORMADO");
+var PRIORI_NORMA_ESTADO_DATO = missing(PRIORI_NORMA) ? "NO_INFORMADO" : (isCode(PRIORI_NORMA,"999") ? "SIN_ESPECIFICAR" : "INFORMADO");
+var VIENTO_ESTADO_DATO = missing(CONDICION_VIENTO) ? "NO_INFORMADO" : (txt(CONDICION_VIENTO) == "." ? "SIN_VIENTO_FUERTE" : (isCode(CONDICION_VIENTO,"1") ? "VIENTO_FUERTE" : "INFORMADO"));
+var NIEBLA_ESTADO_DATO = observed(CONDICION_NIEBLA);
+var ISLA_ESTADO_DATO = observed(ISLA);
+var CARRETERA_ESTADO_DATO = observed(CARRETERA);
+</jsScript_script>
+      </jsScript>
+    </jsScripts>
+    <fields>
+      <field>
+        <name>MUNICIPIO_ESTADO_DATO</name>
+        <rename>MUNICIPIO_ESTADO_DATO</rename>
+        <type>String</type>
+        <length>50</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>METEO_ESTADO_DATO</name>
+        <rename>METEO_ESTADO_DATO</rename>
+        <type>String</type>
+        <length>50</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>FIRME_ESTADO_DATO</name>
+        <rename>FIRME_ESTADO_DATO</rename>
+        <type>String</type>
+        <length>50</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>ILUMINACION_ESTADO_DATO</name>
+        <rename>ILUMINACION_ESTADO_DATO</rename>
+        <type>String</type>
+        <length>50</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>VISIBILIDAD_ESTADO_DATO</name>
+        <rename>VISIBILIDAD_ESTADO_DATO</rename>
+        <type>String</type>
+        <length>50</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>PRIORI_AGENTE_ESTADO_DATO</name>
+        <rename>PRIORI_AGENTE_ESTADO_DATO</rename>
+        <type>String</type>
+        <length>50</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>PRIORI_NORMA_ESTADO_DATO</name>
+        <rename>PRIORI_NORMA_ESTADO_DATO</rename>
+        <type>String</type>
+        <length>50</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>VIENTO_ESTADO_DATO</name>
+        <rename>VIENTO_ESTADO_DATO</rename>
+        <type>String</type>
+        <length>50</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>NIEBLA_ESTADO_DATO</name>
+        <rename>NIEBLA_ESTADO_DATO</rename>
+        <type>String</type>
+        <length>50</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>ISLA_ESTADO_DATO</name>
+        <rename>ISLA_ESTADO_DATO</rename>
+        <type>String</type>
+        <length>50</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>CARRETERA_ESTADO_DATO</name>
+        <rename>CARRETERA_ESTADO_DATO</rename>
+        <type>String</type>
+        <length>50</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+    </fields>
+    <attributes />
+    <cluster_schema />
+    <remotesteps>
+      <input />
+      <output />
+    </remotesteps>
+    <GUI>
+      <xloc>535</xloc>
+      <yloc>110</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
