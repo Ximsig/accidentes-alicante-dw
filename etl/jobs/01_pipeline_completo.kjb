@@ -1,8 +1,8 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <job>
   <name>01_pipeline_completo</name>
-  <description>Ejecucion secuencial de extraccion, limpieza e integracion DGT-INE-AEMET en Alicante; genera CSV, no carga PostgreSQL.</description>
-  <extended_description>Solo genera CSV intermedios. Las cargas en PostgreSQL se realizan por separado con los SQL del proyecto.</extended_description>
+  <description>Ejecucion de las 4 transformaciones DGT-INE-AEMET y carga SQL PostgreSQL automatizada.</description>
+  <extended_description>Las 4 transformaciones generan CSV intermedios; la carga a PostgreSQL usa los CSV procesados del equipo mediante etl/scripts/05_cargar_dw.ps1. Requiere pgpass.conf y PostgreSQL 18.</extended_description>
   <job_version>1.0</job_version>
   <job_status>0</job_status>
   <directory>/</directory>
@@ -180,6 +180,35 @@
       <yloc>140</yloc>
     </entry>
     <entry>
+      <name>05_CARGAR_DW_POSTGRESQL</name>
+      <description>Ejecuta la carga y valida los recuentos con el script PowerShell del proyecto</description>
+      <type>SHELL</type>
+      <filename>C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe</filename>
+      <work_directory>${Internal.Job.Filename.Directory}/../..</work_directory>
+      <arg_from_previous>N</arg_from_previous>
+      <exec_per_row>N</exec_per_row>
+      <set_logfile>N</set_logfile>
+      <logfile />
+      <logext />
+      <add_date>N</add_date>
+      <add_time>N</add_time>
+      <loglevel>Basic</loglevel>
+      <set_append_logfile>N</set_append_logfile>
+      <insertScript>N</insertScript>
+      <script />
+      <argument0>-NoProfile</argument0>
+      <argument1>-NonInteractive</argument1>
+      <argument2>-ExecutionPolicy</argument2>
+      <argument3>Bypass</argument3>
+      <argument4>-Command</argument4>
+      <argument5>$p = ([System.Uri]'${Internal.Job.Filename.Directory}/../scripts/05_cargar_dw.ps1').LocalPath; try { &amp; $p; if (-not $?) { exit 1 } } catch { Write-Error $_; exit 1 }</argument5>
+      <parallel>N</parallel>
+      <draw>Y</draw>
+      <nr>0</nr>
+      <xloc>1180</xloc>
+      <yloc>140</yloc>
+    </entry>
+    <entry>
       <name>FINALIZADO</name>
       <description />
       <type>SPECIAL</type>
@@ -196,7 +225,7 @@
       <parallel>N</parallel>
       <draw>Y</draw>
       <nr>0</nr>
-      <xloc>1180</xloc>
+      <xloc>1430</xloc>
       <yloc>140</yloc>
     </entry>
   </entries>
@@ -239,6 +268,15 @@
     </hop>
     <hop>
       <from>04_DGT_AEMET</from>
+      <to>05_CARGAR_DW_POSTGRESQL</to>
+      <from_nr>0</from_nr>
+      <to_nr>0</to_nr>
+      <enabled>Y</enabled>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+    </hop>
+    <hop>
+      <from>05_CARGAR_DW_POSTGRESQL</from>
       <to>FINALIZADO</to>
       <from_nr>0</from_nr>
       <to_nr>0</to_nr>
