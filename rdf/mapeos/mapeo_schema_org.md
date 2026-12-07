@@ -215,4 +215,4 @@ Las consultas de `rdf/consultas/` responden a los casos de uso y se lanzan con `
 ## 7. Pendiente
 
 - **Almacén de datos:** cuando el ETL de Pentaho cargue el almacén, cambiar la entrada del script del CSV a la base de datos (o a la exportación de la tabla de hechos), manteniendo los mismos nombres de columna.
-- **Validación con SHACL** en `rdf/shapes/`.
+- ~~**Validación con SHACL** en `rdf/shapes/`~~: hecha, ver `rdf/README.md`.

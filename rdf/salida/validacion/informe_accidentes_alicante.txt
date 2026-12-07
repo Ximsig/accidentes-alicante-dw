@@ -1,0 +1,15 @@
+Validation Report
+Conforms: True
+Results (2):
+Validation Result in QualifiedValueShapeConstraintComponent (http://www.w3.org/ns/shacl#QualifiedMinCountConstraintComponent):
+	Severity: sh:Warning
+	Source Shape: [ sh:message Literal("Accidente sin TIPO_ACCIDENTE (dato vacío en la fuente DGT).") ; sh:path schema:additionalProperty ; sh:qualifiedMaxCount Literal("1", datatype=xsd:integer) ; sh:qualifiedMinCount Literal("1", datatype=xsd:integer) ; sh:qualifiedValueShape [ sh:property [ sh:hasValue Literal("TIPO_ACCIDENTE") ; sh:path schema:propertyID ] ] ; sh:severity sh:Warning ]
+	Focus Node: accidente:2024-1924
+	Result Path: schema:additionalProperty
+	Message: Accidente sin TIPO_ACCIDENTE (dato vacío en la fuente DGT).
+Validation Result in QualifiedValueShapeConstraintComponent (http://www.w3.org/ns/shacl#QualifiedMinCountConstraintComponent):
+	Severity: sh:Warning
+	Source Shape: [ sh:message Literal("Accidente sin TIPO_ACCIDENTE (dato vacío en la fuente DGT).") ; sh:path schema:additionalProperty ; sh:qualifiedMaxCount Literal("1", datatype=xsd:integer) ; sh:qualifiedMinCount Literal("1", datatype=xsd:integer) ; sh:qualifiedValueShape [ sh:property [ sh:hasValue Literal("TIPO_ACCIDENTE") ; sh:path schema:propertyID ] ] ; sh:severity sh:Warning ]
+	Focus Node: accidente:2024-3730
+	Result Path: schema:additionalProperty
+	Message: Accidente sin TIPO_ACCIDENTE (dato vacío en la fuente DGT).
