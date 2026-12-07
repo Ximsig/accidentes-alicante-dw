@@ -181,7 +181,7 @@
     </entry>
     <entry>
       <name>05_CARGAR_DW_POSTGRESQL</name>
-      <description>Ejecuta la carga y valida los recuentos con el script PowerShell del proyecto</description>
+      <description>Ejecuta Python multiplataforma: carga DGT desde CSV de 103 campos generado por la KTR 04; audita outliers y valida PostgreSQL</description>
       <type>SHELL</type>
       <filename>C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe</filename>
       <work_directory>${Internal.Job.Filename.Directory}/../..</work_directory>
@@ -201,7 +201,7 @@
       <argument2>-ExecutionPolicy</argument2>
       <argument3>Bypass</argument3>
       <argument4>-Command</argument4>
-      <argument5>$p = ([System.Uri]'${Internal.Job.Filename.Directory}/../scripts/05_cargar_dw.ps1').LocalPath; try { &amp; $p; if (-not $?) { exit 1 } } catch { Write-Error $_; exit 1 }</argument5>
+      <argument5>$p = ([System.Uri]'${Internal.Job.Filename.Directory}/../scripts/05_cargar_dw.py').LocalPath; &amp; python $p; exit $LASTEXITCODE</argument5>
       <parallel>N</parallel>
       <draw>Y</draw>
       <nr>0</nr>
