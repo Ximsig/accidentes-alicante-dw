@@ -364,6 +364,10 @@ def extracto(g, ids):
             if g.value(obs, SDO.observationAbout) == ID["estacion"]["8025"]:
                 sub += g.cbd(obs)
                 sub += g.cbd(ID["estacion"]["8025"])
+                # Procedencia de la observación (dataset AEMET y su organismo)
+                ds = g.value(obs, SDO.subjectOf)
+                sub += g.cbd(ds)
+                sub += g.cbd(g.value(ds, SDO.creator))
     return sub
 
 

@@ -1,0 +1,70 @@
+Validation Report
+Conforms: False
+Results (7):
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:maxCount Literal("1", datatype=xsd:integer) ; sh:message Literal("El municipio debe enlazar con su entidad de Wikidata.") ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:nodeKind sh:IRI ; sh:path schema:sameAs ; sh:pattern Literal("^http://www\.wikidata\.org/entity/Q[0-9]+$") ]
+	Focus Node: municipio:46250
+	Result Path: schema:sameAs
+	Message: El municipio debe enlazar con su entidad de Wikidata.
+Constraint Violation in NodeConstraintComponent (http://www.w3.org/ns/shacl#NodeConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:maxCount Literal("1", datatype=xsd:integer) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:node ex:CoordenadasAlicanteShape ; sh:path schema:geo ]
+	Focus Node: municipio:46250
+	Value Node: [ rdf:type schema:GeoCoordinates ; schema:latitude Literal("39.47", datatype=xsd:decimal) ; schema:longitude Literal("-0.376", datatype=xsd:decimal) ]
+	Result Path: schema:geo
+	Message: Value does not conform to Shape ex:CoordenadasAlicanteShape. See details for more information.
+	Details:
+		Constraint Violation in MaxInclusiveConstraintComponent (http://www.w3.org/ns/shacl#MaxInclusiveConstraintComponent):
+			Severity: sh:Violation
+			Source Shape: [ sh:datatype xsd:decimal ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:maxInclusive Literal("39.0", datatype=xsd:decimal) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:minInclusive Literal("37.8", datatype=xsd:decimal) ; sh:path schema:latitude ]
+			Focus Node: [ rdf:type schema:GeoCoordinates ; schema:latitude Literal("39.47", datatype=xsd:decimal) ; schema:longitude Literal("-0.376", datatype=xsd:decimal) ]
+			Value Node: Literal("39.47", datatype=xsd:decimal)
+			Result Path: schema:latitude
+			Message: Value is not <= Literal("39.0", datatype=xsd:decimal)
+Constraint Violation in PatternConstraintComponent (http://www.w3.org/ns/shacl#PatternConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:gYearMonth ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:message Literal("La fecha es año-mes (la DGT no publica el día) y debe ser de 2023 o 2024.") ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path schema:startDate ; sh:pattern Literal("^20(23|24)-(0[1-9]|1[0-2])$") ]
+	Focus Node: accidente:2024-0
+	Value Node: Literal("2025-02", datatype=xsd:gYearMonth)
+	Result Path: schema:startDate
+	Message: La fecha es año-mes (la DGT no publica el día) y debe ser de 2023 o 2024.
+Constraint Violation in PatternConstraintComponent (http://www.w3.org/ns/shacl#PatternConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:string ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:message Literal("El municipio debe llevar su código INE de 5 cifras de la provincia 03.") ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path schema:identifier ; sh:pattern Literal("^03[0-9]{3}$") ]
+	Focus Node: municipio:46250
+	Value Node: Literal("46250")
+	Result Path: schema:identifier
+	Message: El municipio debe llevar su código INE de 5 cifras de la provincia 03.
+Constraint Violation in QualifiedValueShapeConstraintComponent (http://www.w3.org/ns/shacl#QualifiedMinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: ex:pFirme
+	Focus Node: accidente:2024-0
+	Result Path: schema:additionalProperty
+	Message: Falta CONDICION_FIRME o no enlaza con un código del vocabulario DGT.
+Constraint Violation in QualifiedValueShapeConstraintComponent (http://www.w3.org/ns/shacl#QualifiedMinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: ex:pHora
+	Focus Node: accidente:2024-0
+	Result Path: schema:additionalProperty
+	Message: Falta HORA o no es un entero entre 0 y 23.
+Constraint Violation in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: ex:CoherenciaVictimasShape
+	Focus Node: dataset:dgt-2024
+	Value Node: accidente:2024-0
+	Source Constraint: [ rdf:type sh:SPARQLConstraint ; sh:message Literal("Accidente {?value}: TOTAL_VICTIMAS_30DF ({?total}) no coincide con fallecidos + heridos ({?suma}).") ; sh:prefixes <https://ximsig.github.io/accidentes-alicante-dw/shapes/> ; sh:select Literal("
+            SELECT $this ?value
+                   (SUM(IF(?id = "TOTAL_VICTIMAS_30DF", ?v, 0)) AS ?total)
+                   (SUM(IF(?id = "TOTAL_VICTIMAS_30DF", 0, ?v)) AS ?suma)
+            WHERE {
+                ?value schema:subjectOf $this ;
+                       schema:additionalProperty ?p .
+                ?p schema:propertyID ?id ;
+                   schema:value ?v .
+                FILTER (?id IN ("TOTAL_VICTIMAS_30DF", "TOTAL_MU30DF", "TOTAL_HG30DF", "TOTAL_HL30DF"))
+            }
+            GROUP BY $this ?value
+            HAVING (SUM(IF(?id = "TOTAL_VICTIMAS_30DF", ?v, 0)) != SUM(IF(?id = "TOTAL_VICTIMAS_30DF", 0, ?v)))
+            ") ]
+	Message: Accidente https://ximsig.github.io/accidentes-alicante-dw/id/accidente/2024-0: TOTAL_VICTIMAS_30DF (5) no coincide con fallecidos + heridos (3).
