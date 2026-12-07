@@ -40,28 +40,31 @@ flowchart LR
 
 ```
 ├── data/
-│   ├── raw/          # Datos originales descargados, sin tocar
-│   ├── interim/      # Datos intermedios generados por el ETL
-│   ├── processed/    # Datos finales listos para cargar
-│   └── external/     # Datos de apoyo (p. ej. municipios de Wikidata)
+│   ├── raw/          # Datos originales descargados, sin tocar (DGT, INE, AEMET)
+│   ├── interim/      # Salidas intermedias de Pentaho (no se suben, se regeneran)
+│   ├── processed/    # CSV de Alicante filtrados y normalizados
+│   ├── external/     # Apoyo: municipios de Wikidata y GeoPackages del IGN
+│   └── geo/          # Recintos municipales del IGN para el mapa
 ├── docs/
-│   ├── fuentes/      # Fichas de cada fuente de datos (apartado 2)
-│   ├── diagramas/    # Modelos conceptual, lógico y físico (apartado 3)
+│   ├── fuentes/      # Fichas y reglas de calidad de cada fuente (apartado 2)
+│   ├── diagramas/    # Diseño conceptual, lógico y físico (apartado 3)
 │   └── memoria/      # Memoria final del proyecto (apartado 7)
-├── sql/              # Scripts de creación, carga y validación del almacén (apartado 3)
+├── sql/              # Creación, carga, validación y consultas del almacén (apartado 3)
 ├── etl/
-│   ├── transformaciones/   # Transformaciones de Pentaho (.ktr)
-│   └── jobs/               # Trabajos de Pentaho (.kjb)
+│   ├── transformaciones/   # Transformaciones de Pentaho 01–04 (.ktr)
+│   ├── jobs/               # Job principal 01_pipeline_completo.kjb
+│   ├── scripts/            # 05_cargar_dw.py: carga la salida de Pentaho en PostgreSQL
+│   └── evidencias/         # Capturas y auditoría de atípicos (apartado 4)
 ├── rdf/
-│   ├── consultas/    # Consultas SPARQL (Wikidata, validación)
-│   ├── mapeos/       # Definición del mapeo tabla → schema.org
-│   ├── scripts/      # Scripts de generación y validación de tripletas
-│   ├── shapes/       # Formas SHACL para validar
-│   └── salida/       # Tripletas generadas (.ttl)
+│   ├── consultas/    # Consultas SPARQL de los casos de uso y de Wikidata
+│   ├── mapeos/       # Mapeo a schema.org, vocabularios DGT y ejemplo
+│   ├── scripts/      # Generación, consulta y validación de tripletas
+│   ├── shapes/       # Formas SHACL
+│   └── salida/       # Tripletas generadas, resultados e informe de validación (apartado 5)
 └── viz/              # Visualizaciones (apartado 6)
 ```
 
-Cada carpeta tiene su propio `README.md` con lo que debe contener.
+Cada carpeta tiene su propio `README.md` con el detalle.
 
 ---
 
@@ -69,10 +72,10 @@ Cada carpeta tiene su propio `README.md` con lo que debe contener.
 
 | Herramienta | Versión | Uso |
 |---|---|---|
-| PostgreSQL | <!-- TODO: versión --> 16 o superior | Almacén de datos |
-| Pentaho Data Integration (Spoon) | <!-- TODO: versión usada en clase --> | Procesos ETL |
-| Java | La que exija la versión de PDI | Ejecutar Pentaho |
-| Python | 3.10 o superior | Generación y validación RDF, descarga de Wikidata |
+| PostgreSQL | 18 (probado con pgAdmin 4) | Almacén de datos |
+| Pentaho Data Integration (Spoon) | 10.2.0.0-222 | Procesos ETL |
+| Java | 17 | Ejecutar Pentaho |
+| Python | 3.10 o superior | Carga del almacén, RDF (generación, consultas y SHACL), visualizaciones |
 | Git | — | Control de versiones |
 
 Dependencias de Python:
@@ -85,20 +88,26 @@ pip install -r requirements.txt
 
 ## Cómo reproducir el proyecto
 
-> Los pasos se completarán a medida que avance cada apartado.
+El job de Pentaho se ha probado en **Windows 11**. Los pasos de Python funcionan en cualquier sistema.
 
-1. **Clonar el repositorio**
+1. **Clonar el repositorio e instalar dependencias**
    ```bash
-   git clone https://github.com/<usuario>/accidentes-alicante-dw.git
+   git clone https://github.com/Ximsig/accidentes-alicante-dw.git
    cd accidentes-alicante-dw
+   pip install -r requirements.txt
    ```
-2. **Descargar los datos originales** en `data/raw/` siguiendo las instrucciones de [`data/README.md`](data/README.md).
-3. **Configurar la conexión a la base de datos**: copiar `.env.example` a `.env` y rellenar los datos.
-4. **Crear el almacén**: ejecutar en orden los scripts de [`sql/`](sql/README.md).
-5. **Ejecutar el ETL**: abrir en Spoon el job principal de [`etl/jobs/`](etl/README.md) y lanzarlo.
-6. **Validar la carga**: ejecutar las consultas de validación de `sql/`.
-7. **Generar las tripletas RDF**: ver [`rdf/README.md`](rdf/README.md).
-8. **Visualizaciones**: ver [`viz/README.md`](viz/README.md).
+2. **Datos.** Los originales y los procesados ya están en `data/`; su origen y fecha de descarga están en [`data/README.md`](data/README.md).
+3. **Conexión a la base de datos.** Copiar `.env.example` a `.env` y rellenar la contraseña. El `.env` no se sube.
+4. **Crear el almacén.** Crear la base `accidentes_alicante` y ejecutar `sql/01_crear_esquema.sql`, `02_dimensiones.sql`, `03_hechos.sql` y `04_restricciones.sql` (detalle en [`sql/README.md`](sql/README.md)).
+5. **ETL y carga.** Abrir en Spoon [`etl/jobs/01_pipeline_completo.kjb`](etl/README.md) y ejecutarlo. Lanza las cuatro transformaciones y `etl/scripts/05_cargar_dw.py`, que carga la salida de Pentaho en PostgreSQL y comprueba los recuentos. Debe terminar con `OK: salida Pentaho auditada, cargada y comprobada en el Data Warehouse`.
+6. **Validar y consultar el almacén.** `sql/05c_validacion_postcarga.sql` y `sql/06_consultas_casos_uso.sql`.
+7. **Tripletas RDF** ([`rdf/README.md`](rdf/README.md)):
+   ```bash
+   python rdf/scripts/generar_rdf.py --ejemplo   # grafo completo + extracto de ejemplo
+   python rdf/scripts/consultar.py               # consultas SPARQL de los casos de uso
+   python rdf/scripts/validar_shacl.py           # validación SHACL (unos minutos)
+   ```
+8. **Visualizaciones.** Ver [`viz/README.md`](viz/README.md). <!-- TODO Miguel: comando exacto cuando estén en viz/ -->
 
 ---
 
@@ -107,9 +116,9 @@ pip install -r requirements.txt
 | Fuente | Datos | Periodo | Atribución exigida |
 |---|---|---|---|
 | [DGT – Microdatos de accidentes con víctimas](https://www.dgt.es/menusecundario/dgt-en-cifras/dgt-en-cifras-resultados/dgt-en-cifras-detalle/Ficheros-de-microdatos-de-accidentes-con-victimas-2024/) | Accidentes con víctimas (tabla + diccionario) | 2023, 2024 | Fuente: DGT |
-| [AEMET OpenData](https://opendata.aemet.es/) | Observaciones meteorológicas | 2023, 2024 | © AEMET / Fuente: AEMET |
-| [INE](https://www.ine.es/) | Relación de municipios y códigos | — | Fuente: INE |
-| [IGN / CNIG](https://centrodedescargas.cnig.es/) | Datos geográficos | — | CC BY 4.0 ign.es |
+| [AEMET](https://www.aemet.es/es/datos_abiertos/estadisticas/estadistica_meteorofenologicas) | Estadísticas mensuales por estación y normales 1991–2020 | 2023, 2024 | © AEMET / Fuente: AEMET |
+| [INE](https://www.ine.es/jaxiT3/Tabla.htm?t=2856) | Población por municipio (tabla 2856) | 2023, 2024 | Fuente: INE |
+| [IGN / CNIG](https://centrodedescargas.cnig.es/) | Recintos municipales (mapa de la visualización 2) | 2023, 2024 | CC BY 4.0 ign.es |
 | [Wikidata](https://www.wikidata.org/) | Enriquecimiento de municipios | — | CC0 (sin requisito) |
 
 Las condiciones detalladas de cada fuente están en [`LICENSE-DATA.md`](LICENSE-DATA.md) y en [`docs/fuentes/`](docs/fuentes/README.md).
