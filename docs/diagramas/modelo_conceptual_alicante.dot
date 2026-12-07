@@ -1,0 +1,34 @@
+digraph Modelo_Conceptual_Accidentes_Alicante {
+    graph [label="MODELO CONCEPTUAL · Accidentes con víctimas · Alicante 2023–2024\nCuatro procesos analíticos y dimensiones compartidas (Kimball)",
+           labelloc=t, fontsize=22, fontname="DejaVu Sans", fontcolor="#172F4D",
+           bgcolor="#FFFFFF", pad=0.4, nodesep=0.5, ranksep=1.15,
+           splines=polyline, overlap=false, outputorder=edgesfirst, rankdir=LR];
+    node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=12,
+          fontcolor="#11243B", color="#B7C7DB", penwidth=1.5, margin="0.16,0.12"];
+    edge [dir=none, penwidth=1.6, color="#7D91AB"];
+
+    subgraph cluster_procesos {
+        label="PROCESOS / HECHOS"; color="#C7D4E5"; style="rounded,dashed"; fontsize=14; fontname="DejaVu Sans"; fontcolor="#435E7D";
+        accidente [label="ACCIDENTE · DGT\n1 fila / siniestro con víctimas\nMedidas: accidentes, víctimas, vehículos", fillcolor="#DFECFB", color="#487DB7", penwidth=2];
+        poblacion [label="POBLACIÓN MUNICIPAL · INE\n1 fila / municipio y año\nMedidas: habitantes", fillcolor="#E0F4E9", color="#48916F", penwidth=2];
+        clima [label="CLIMA MENSUAL · AEMET\n1 fila / estación, año y mes\nMedidas: precipitación, temperatura, días", fillcolor="#FFF0D7", color="#D7A151", penwidth=2];
+        normal [label="NORMALES · AEMET 1991–2020\n1 fila / estación, mes y periodo\nMedidas: normales climáticas", fillcolor="#FFF0D7", color="#D7A151", penwidth=2];
+    }
+    subgraph cluster_dimensiones {
+        label="DIMENSIONES CONFORMADAS"; color="#C7D4E5"; style="rounded,dashed"; fontsize=14; fontname="DejaVu Sans"; fontcolor="#435E7D";
+        anio [label="Año", fillcolor="#F3F6FB"];
+        mes [label="Mes", fillcolor="#F3F6FB"];
+        dia [label="Día de semana", fillcolor="#F3F6FB"];
+        hora [label="Hora / franja", fillcolor="#F3F6FB"];
+        municipio [label="Municipio", fillcolor="#F3F6FB"];
+        via [label="Vía", fillcolor="#F3F6FB"];
+        ambiente [label="Ambiente DGT", fillcolor="#F3F6FB"];
+        tipo [label="Tipo de accidente", fillcolor="#F3F6FB"];
+        estacion [label="Estación AEMET", fillcolor="#F3F6FB"];
+    }
+
+    accidente -> {anio mes dia hora municipio via ambiente tipo};
+    poblacion -> {anio municipio};
+    clima -> {anio mes estacion};
+    normal -> {mes estacion};
+}
