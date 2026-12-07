@@ -28,43 +28,13 @@
 
 accidente:2023-1936 a schema:Event ;
     schema:additionalProperty [ a schema:PropertyValue ;
-            schema:name "Vehículos implicados"@es ;
-            schema:propertyID "TOTAL_VEHICULOS" ;
-            schema:unitText "vehículos" ;
+            schema:name "Heridos no hospitalizados a 30 días"@es ;
+            schema:propertyID "TOTAL_HL30DF" ;
+            schema:unitText "personas" ;
             schema:value 1 ],
-        [ a schema:PropertyValue ;
-            schema:name "Hora"@es ;
-            schema:propertyID "HORA" ;
-            schema:unitCode "HUR" ;
-            schema:value 12 ],
         [ a schema:PropertyValue ;
             schema:name "Heridos hospitalizados a 30 días"@es ;
             schema:propertyID "TOTAL_HG30DF" ;
-            schema:unitText "personas" ;
-            schema:value 0 ],
-        [ a schema:PropertyValue ;
-            schema:name "Total de víctimas a 30 días"@es ;
-            schema:propertyID "TOTAL_VICTIMAS_30DF" ;
-            schema:unitText "personas" ;
-            schema:value 1 ],
-        [ a schema:PropertyValue ;
-            schema:name "Día de la semana"@es ;
-            schema:propertyID "DIA_SEMANA" ;
-            schema:value "Sábado"@es ;
-            schema:valueReference schema:Saturday ],
-        [ a schema:PropertyValue ;
-            schema:name "Estado del firme"@es ;
-            schema:propertyID "CONDICION_FIRME" ;
-            schema:value "Mojado"@es ;
-            schema:valueReference condicion-firme:3 ],
-        [ a schema:PropertyValue ;
-            schema:name "Condición de iluminación"@es ;
-            schema:propertyID "CONDICION_ILUMINACION" ;
-            schema:value "Luz del día natural, solar"@es ;
-            schema:valueReference condicion-iluminacion:1 ],
-        [ a schema:PropertyValue ;
-            schema:name "Fallecidos a 30 días"@es ;
-            schema:propertyID "TOTAL_MU30DF" ;
             schema:unitText "personas" ;
             schema:value 0 ],
         [ a schema:PropertyValue ;
@@ -73,15 +43,45 @@ accidente:2023-1936 a schema:Event ;
             schema:value "Caída"@es ;
             schema:valueReference tipo-accidente:10 ],
         [ a schema:PropertyValue ;
+            schema:name "Fallecidos a 30 días"@es ;
+            schema:propertyID "TOTAL_MU30DF" ;
+            schema:unitText "personas" ;
+            schema:value 0 ],
+        [ a schema:PropertyValue ;
+            schema:name "Día de la semana"@es ;
+            schema:propertyID "DIA_SEMANA" ;
+            schema:value "Sábado"@es ;
+            schema:valueReference schema:Saturday ],
+        [ a schema:PropertyValue ;
+            schema:name "Total de víctimas a 30 días"@es ;
+            schema:propertyID "TOTAL_VICTIMAS_30DF" ;
+            schema:unitText "personas" ;
+            schema:value 1 ],
+        [ a schema:PropertyValue ;
+            schema:name "Vehículos implicados"@es ;
+            schema:propertyID "TOTAL_VEHICULOS" ;
+            schema:unitText "vehículos" ;
+            schema:value 1 ],
+        [ a schema:PropertyValue ;
+            schema:name "Estado del firme"@es ;
+            schema:propertyID "CONDICION_FIRME" ;
+            schema:value "Mojado"@es ;
+            schema:valueReference condicion-firme:3 ],
+        [ a schema:PropertyValue ;
+            schema:name "Hora"@es ;
+            schema:propertyID "HORA" ;
+            schema:unitCode "HUR" ;
+            schema:value 12 ],
+        [ a schema:PropertyValue ;
+            schema:name "Condición de iluminación"@es ;
+            schema:propertyID "CONDICION_ILUMINACION" ;
+            schema:value "Luz del día natural, solar"@es ;
+            schema:valueReference condicion-iluminacion:1 ],
+        [ a schema:PropertyValue ;
             schema:name "Condición meteorológica"@es ;
             schema:propertyID "CONDICION_METEO" ;
             schema:value "Lluvia débil"@es ;
-            schema:valueReference condicion-meteo:3 ],
-        [ a schema:PropertyValue ;
-            schema:name "Heridos no hospitalizados a 30 días"@es ;
-            schema:propertyID "TOTAL_HL30DF" ;
-            schema:unitText "personas" ;
-            schema:value 1 ] ;
+            schema:valueReference condicion-meteo:3 ] ;
     schema:additionalType wd:Q9687 ;
     schema:identifier "2023-1936" ;
     schema:location lugar:2023-1936 ;
@@ -91,14 +91,14 @@ accidente:2023-1936 a schema:Event ;
 
 accidente:2023-99472 a schema:Event ;
     schema:additionalProperty [ a schema:PropertyValue ;
-            schema:name "Heridos hospitalizados a 30 días"@es ;
-            schema:propertyID "TOTAL_HG30DF" ;
+            schema:name "Total de víctimas a 30 días"@es ;
+            schema:propertyID "TOTAL_VICTIMAS_30DF" ;
             schema:unitText "personas" ;
-            schema:value 0 ],
+            schema:value 1 ],
         [ a schema:PropertyValue ;
-            schema:name "Fallecidos a 30 días"@es ;
-            schema:propertyID "TOTAL_MU30DF" ;
-            schema:unitText "personas" ;
+            schema:name "Vehículos implicados"@es ;
+            schema:propertyID "TOTAL_VEHICULOS" ;
+            schema:unitText "vehículos" ;
             schema:value 1 ],
         [ a schema:PropertyValue ;
             schema:name "Tipo de accidente"@es ;
@@ -111,20 +111,20 @@ accidente:2023-99472 a schema:Event ;
             schema:value "Miércoles"@es ;
             schema:valueReference schema:Wednesday ],
         [ a schema:PropertyValue ;
-            schema:name "Condición meteorológica"@es ;
-            schema:propertyID "CONDICION_METEO" ;
-            schema:value "Despejado"@es ;
-            schema:valueReference condicion-meteo:1 ],
+            schema:name "Heridos hospitalizados a 30 días"@es ;
+            schema:propertyID "TOTAL_HG30DF" ;
+            schema:unitText "personas" ;
+            schema:value 0 ],
         [ a schema:PropertyValue ;
-            schema:name "Total de víctimas a 30 días"@es ;
-            schema:propertyID "TOTAL_VICTIMAS_30DF" ;
+            schema:name "Fallecidos a 30 días"@es ;
+            schema:propertyID "TOTAL_MU30DF" ;
             schema:unitText "personas" ;
             schema:value 1 ],
         [ a schema:PropertyValue ;
-            schema:name "Condición de iluminación"@es ;
-            schema:propertyID "CONDICION_ILUMINACION" ;
-            schema:value "Sin luz natural y con iluminación artificial encendida"@es ;
-            schema:valueReference condicion-iluminacion:4 ],
+            schema:name "Hora"@es ;
+            schema:propertyID "HORA" ;
+            schema:unitCode "HUR" ;
+            schema:value 18 ],
         [ a schema:PropertyValue ;
             schema:name "Heridos no hospitalizados a 30 días"@es ;
             schema:propertyID "TOTAL_HL30DF" ;
@@ -136,15 +136,15 @@ accidente:2023-99472 a schema:Event ;
             schema:value "Seco y limpio"@es ;
             schema:valueReference condicion-firme:1 ],
         [ a schema:PropertyValue ;
-            schema:name "Hora"@es ;
-            schema:propertyID "HORA" ;
-            schema:unitCode "HUR" ;
-            schema:value 18 ],
+            schema:name "Condición meteorológica"@es ;
+            schema:propertyID "CONDICION_METEO" ;
+            schema:value "Despejado"@es ;
+            schema:valueReference condicion-meteo:1 ],
         [ a schema:PropertyValue ;
-            schema:name "Vehículos implicados"@es ;
-            schema:propertyID "TOTAL_VEHICULOS" ;
-            schema:unitText "vehículos" ;
-            schema:value 1 ] ;
+            schema:name "Condición de iluminación"@es ;
+            schema:propertyID "CONDICION_ILUMINACION" ;
+            schema:value "Sin luz natural y con iluminación artificial encendida"@es ;
+            schema:valueReference condicion-iluminacion:4 ] ;
     schema:additionalType wd:Q9687 ;
     schema:identifier "2023-99472" ;
     schema:location lugar:2023-99472 ;
@@ -154,10 +154,45 @@ accidente:2023-99472 a schema:Event ;
 
 accidente:2024-1715 a schema:Event ;
     schema:additionalProperty [ a schema:PropertyValue ;
+            schema:name "Fallecidos a 30 días"@es ;
+            schema:propertyID "TOTAL_MU30DF" ;
+            schema:unitText "personas" ;
+            schema:value 0 ],
+        [ a schema:PropertyValue ;
+            schema:name "Hora"@es ;
+            schema:propertyID "HORA" ;
+            schema:unitCode "HUR" ;
+            schema:value 23 ],
+        [ a schema:PropertyValue ;
+            schema:name "Heridos no hospitalizados a 30 días"@es ;
+            schema:propertyID "TOTAL_HL30DF" ;
+            schema:unitText "personas" ;
+            schema:value 1 ],
+        [ a schema:PropertyValue ;
+            schema:name "Tipo de accidente"@es ;
+            schema:propertyID "TIPO_ACCIDENTE" ;
+            schema:value "Salida de la vía por la derecha otro tipo"@es ;
+            schema:valueReference tipo-accidente:19 ],
+        [ a schema:PropertyValue ;
+            schema:name "Heridos hospitalizados a 30 días"@es ;
+            schema:propertyID "TOTAL_HG30DF" ;
+            schema:unitText "personas" ;
+            schema:value 0 ],
+        [ a schema:PropertyValue ;
+            schema:name "Total de víctimas a 30 días"@es ;
+            schema:propertyID "TOTAL_VICTIMAS_30DF" ;
+            schema:unitText "personas" ;
+            schema:value 1 ],
+        [ a schema:PropertyValue ;
             schema:name "Condición de iluminación"@es ;
             schema:propertyID "CONDICION_ILUMINACION" ;
             schema:value "Sin luz natural ni artificial"@es ;
             schema:valueReference condicion-iluminacion:6 ],
+        [ a schema:PropertyValue ;
+            schema:name "Vehículos implicados"@es ;
+            schema:propertyID "TOTAL_VEHICULOS" ;
+            schema:unitText "vehículos" ;
+            schema:value 1 ],
         [ a schema:PropertyValue ;
             schema:name "Condición meteorológica"@es ;
             schema:propertyID "CONDICION_METEO" ;
@@ -169,45 +204,10 @@ accidente:2024-1715 a schema:Event ;
             schema:value "Viernes"@es ;
             schema:valueReference schema:Friday ],
         [ a schema:PropertyValue ;
-            schema:name "Hora"@es ;
-            schema:propertyID "HORA" ;
-            schema:unitCode "HUR" ;
-            schema:value 23 ],
-        [ a schema:PropertyValue ;
             schema:name "Estado del firme"@es ;
             schema:propertyID "CONDICION_FIRME" ;
             schema:value "Seco y limpio"@es ;
-            schema:valueReference condicion-firme:1 ],
-        [ a schema:PropertyValue ;
-            schema:name "Heridos no hospitalizados a 30 días"@es ;
-            schema:propertyID "TOTAL_HL30DF" ;
-            schema:unitText "personas" ;
-            schema:value 1 ],
-        [ a schema:PropertyValue ;
-            schema:name "Total de víctimas a 30 días"@es ;
-            schema:propertyID "TOTAL_VICTIMAS_30DF" ;
-            schema:unitText "personas" ;
-            schema:value 1 ],
-        [ a schema:PropertyValue ;
-            schema:name "Vehículos implicados"@es ;
-            schema:propertyID "TOTAL_VEHICULOS" ;
-            schema:unitText "vehículos" ;
-            schema:value 1 ],
-        [ a schema:PropertyValue ;
-            schema:name "Heridos hospitalizados a 30 días"@es ;
-            schema:propertyID "TOTAL_HG30DF" ;
-            schema:unitText "personas" ;
-            schema:value 0 ],
-        [ a schema:PropertyValue ;
-            schema:name "Fallecidos a 30 días"@es ;
-            schema:propertyID "TOTAL_MU30DF" ;
-            schema:unitText "personas" ;
-            schema:value 0 ],
-        [ a schema:PropertyValue ;
-            schema:name "Tipo de accidente"@es ;
-            schema:propertyID "TIPO_ACCIDENTE" ;
-            schema:value "Salida de la vía por la derecha otro tipo"@es ;
-            schema:valueReference tipo-accidente:19 ] ;
+            schema:valueReference condicion-firme:1 ] ;
     schema:additionalType wd:Q9687 ;
     schema:identifier "2024-1715" ;
     schema:location lugar:2024-1715 ;
@@ -217,41 +217,11 @@ accidente:2024-1715 a schema:Event ;
 
 meteo:8025-2023-03 a schema:Observation ;
     schema:additionalProperty [ a schema:PropertyValue ;
-            schema:name "Humedad relativa media"@es ;
-            schema:propertyID "HUMEDAD_RELATIVA" ;
-            schema:unitCode "P1" ;
-            schema:unitText "%" ;
-            schema:value 53.0 ],
-        [ a schema:PropertyValue ;
-            schema:name "Precipitación mensual"@es ;
-            schema:propertyID "PRECIPITACION_MENSUAL" ;
-            schema:unitCode "MMT" ;
-            schema:unitText "mm" ;
-            schema:value 7.0 ],
-        [ a schema:PropertyValue ;
             schema:name "Temperatura media"@es ;
             schema:propertyID "TEMPERATURA_MEDIA" ;
             schema:unitCode "CEL" ;
             schema:unitText "°C" ;
             schema:value 16.5 ],
-        [ a schema:PropertyValue ;
-            schema:name "Media de las temperaturas máximas"@es ;
-            schema:propertyID "TEMPERATURA_MEDIA_MAXIMAS" ;
-            schema:unitCode "CEL" ;
-            schema:unitText "°C" ;
-            schema:value 22.6 ],
-        [ a schema:PropertyValue ;
-            schema:name "Media de las temperaturas mínimas"@es ;
-            schema:propertyID "TEMPERATURA_MEDIA_MINIMAS" ;
-            schema:unitCode "CEL" ;
-            schema:unitText "°C" ;
-            schema:value 10.3 ],
-        [ a schema:PropertyValue ;
-            schema:name "Días de niebla"@es ;
-            schema:propertyID "DIAS_NIEBLA" ;
-            schema:unitCode "DAY" ;
-            schema:unitText "días" ;
-            schema:value 1 ],
         [ a schema:PropertyValue ;
             schema:name "Días de lluvia"@es ;
             schema:propertyID "DIAS_LLUVIA" ;
@@ -259,34 +229,58 @@ meteo:8025-2023-03 a schema:Observation ;
             schema:unitText "días" ;
             schema:value 3 ],
         [ a schema:PropertyValue ;
+            schema:name "Humedad relativa media"@es ;
+            schema:propertyID "HUMEDAD_RELATIVA" ;
+            schema:unitCode "P1" ;
+            schema:unitText "%" ;
+            schema:value 53.0 ],
+        [ a schema:PropertyValue ;
+            schema:name "Media de las temperaturas mínimas"@es ;
+            schema:propertyID "TEMPERATURA_MEDIA_MINIMAS" ;
+            schema:unitCode "CEL" ;
+            schema:unitText "°C" ;
+            schema:value 10.3 ],
+        [ a schema:PropertyValue ;
+            schema:name "Media de las temperaturas máximas"@es ;
+            schema:propertyID "TEMPERATURA_MEDIA_MAXIMAS" ;
+            schema:unitCode "CEL" ;
+            schema:unitText "°C" ;
+            schema:value 22.6 ],
+        [ a schema:PropertyValue ;
             schema:name "Días de tormenta"@es ;
             schema:propertyID "DIAS_TORMENTA" ;
             schema:unitCode "DAY" ;
             schema:unitText "días" ;
-            schema:value 0 ] ;
+            schema:value 0 ],
+        [ a schema:PropertyValue ;
+            schema:name "Días de niebla"@es ;
+            schema:propertyID "DIAS_NIEBLA" ;
+            schema:unitCode "DAY" ;
+            schema:unitText "días" ;
+            schema:value 1 ],
+        [ a schema:PropertyValue ;
+            schema:name "Precipitación mensual"@es ;
+            schema:propertyID "PRECIPITACION_MENSUAL" ;
+            schema:unitCode "MMT" ;
+            schema:unitText "mm" ;
+            schema:value 7.0 ] ;
     schema:observationAbout estacion:8025 ;
     schema:observationDate "2023-03"^^xsd:gYearMonth ;
     schema:subjectOf dataset:aemet-estadisticas .
 
 meteo:8025-2023-11 a schema:Observation ;
     schema:additionalProperty [ a schema:PropertyValue ;
-            schema:name "Temperatura media"@es ;
-            schema:propertyID "TEMPERATURA_MEDIA" ;
-            schema:unitCode "CEL" ;
-            schema:unitText "°C" ;
-            schema:value 17.8 ],
-        [ a schema:PropertyValue ;
             schema:name "Media de las temperaturas máximas"@es ;
             schema:propertyID "TEMPERATURA_MEDIA_MAXIMAS" ;
             schema:unitCode "CEL" ;
             schema:unitText "°C" ;
             schema:value 23.3 ],
         [ a schema:PropertyValue ;
-            schema:name "Días de lluvia"@es ;
-            schema:propertyID "DIAS_LLUVIA" ;
-            schema:unitCode "DAY" ;
-            schema:unitText "días" ;
-            schema:value 0 ],
+            schema:name "Temperatura media"@es ;
+            schema:propertyID "TEMPERATURA_MEDIA" ;
+            schema:unitCode "CEL" ;
+            schema:unitText "°C" ;
+            schema:value 17.8 ],
         [ a schema:PropertyValue ;
             schema:name "Días de niebla"@es ;
             schema:propertyID "DIAS_NIEBLA" ;
@@ -300,6 +294,12 @@ meteo:8025-2023-11 a schema:Observation ;
             schema:unitText "días" ;
             schema:value 0 ],
         [ a schema:PropertyValue ;
+            schema:name "Humedad relativa media"@es ;
+            schema:propertyID "HUMEDAD_RELATIVA" ;
+            schema:unitCode "P1" ;
+            schema:unitText "%" ;
+            schema:value 55.0 ],
+        [ a schema:PropertyValue ;
             schema:name "Precipitación mensual"@es ;
             schema:propertyID "PRECIPITACION_MENSUAL" ;
             schema:unitCode "MMT" ;
@@ -312,17 +312,53 @@ meteo:8025-2023-11 a schema:Observation ;
             schema:unitText "°C" ;
             schema:value 12.2 ],
         [ a schema:PropertyValue ;
-            schema:name "Humedad relativa media"@es ;
-            schema:propertyID "HUMEDAD_RELATIVA" ;
-            schema:unitCode "P1" ;
-            schema:unitText "%" ;
-            schema:value 55.0 ] ;
+            schema:name "Días de lluvia"@es ;
+            schema:propertyID "DIAS_LLUVIA" ;
+            schema:unitCode "DAY" ;
+            schema:unitText "días" ;
+            schema:value 0 ] ;
     schema:observationAbout estacion:8025 ;
     schema:observationDate "2023-11"^^xsd:gYearMonth ;
     schema:subjectOf dataset:aemet-estadisticas .
 
 meteo:8025-2024-04 a schema:Observation ;
     schema:additionalProperty [ a schema:PropertyValue ;
+            schema:name "Días de lluvia"@es ;
+            schema:propertyID "DIAS_LLUVIA" ;
+            schema:unitCode "DAY" ;
+            schema:unitText "días" ;
+            schema:value 5 ],
+        [ a schema:PropertyValue ;
+            schema:name "Media de las temperaturas mínimas"@es ;
+            schema:propertyID "TEMPERATURA_MEDIA_MINIMAS" ;
+            schema:unitCode "CEL" ;
+            schema:unitText "°C" ;
+            schema:value 11.9 ],
+        [ a schema:PropertyValue ;
+            schema:name "Precipitación mensual"@es ;
+            schema:propertyID "PRECIPITACION_MENSUAL" ;
+            schema:unitCode "MMT" ;
+            schema:unitText "mm" ;
+            schema:value 8.2 ],
+        [ a schema:PropertyValue ;
+            schema:name "Temperatura media"@es ;
+            schema:propertyID "TEMPERATURA_MEDIA" ;
+            schema:unitCode "CEL" ;
+            schema:unitText "°C" ;
+            schema:value 17.1 ],
+        [ a schema:PropertyValue ;
+            schema:name "Días de niebla"@es ;
+            schema:propertyID "DIAS_NIEBLA" ;
+            schema:unitCode "DAY" ;
+            schema:unitText "días" ;
+            schema:value 0 ],
+        [ a schema:PropertyValue ;
+            schema:name "Media de las temperaturas máximas"@es ;
+            schema:propertyID "TEMPERATURA_MEDIA_MAXIMAS" ;
+            schema:unitCode "CEL" ;
+            schema:unitText "°C" ;
+            schema:value 22.3 ],
+        [ a schema:PropertyValue ;
             schema:name "Días de tormenta"@es ;
             schema:propertyID "DIAS_TORMENTA" ;
             schema:unitCode "DAY" ;
@@ -333,58 +369,22 @@ meteo:8025-2024-04 a schema:Observation ;
             schema:propertyID "HUMEDAD_RELATIVA" ;
             schema:unitCode "P1" ;
             schema:unitText "%" ;
-            schema:value 57.0 ],
-        [ a schema:PropertyValue ;
-            schema:name "Temperatura media"@es ;
-            schema:propertyID "TEMPERATURA_MEDIA" ;
-            schema:unitCode "CEL" ;
-            schema:unitText "°C" ;
-            schema:value 17.1 ],
-        [ a schema:PropertyValue ;
-            schema:name "Media de las temperaturas máximas"@es ;
-            schema:propertyID "TEMPERATURA_MEDIA_MAXIMAS" ;
-            schema:unitCode "CEL" ;
-            schema:unitText "°C" ;
-            schema:value 22.3 ],
-        [ a schema:PropertyValue ;
-            schema:name "Días de niebla"@es ;
-            schema:propertyID "DIAS_NIEBLA" ;
-            schema:unitCode "DAY" ;
-            schema:unitText "días" ;
-            schema:value 0 ],
-        [ a schema:PropertyValue ;
-            schema:name "Precipitación mensual"@es ;
-            schema:propertyID "PRECIPITACION_MENSUAL" ;
-            schema:unitCode "MMT" ;
-            schema:unitText "mm" ;
-            schema:value 8.2 ],
-        [ a schema:PropertyValue ;
-            schema:name "Media de las temperaturas mínimas"@es ;
-            schema:propertyID "TEMPERATURA_MEDIA_MINIMAS" ;
-            schema:unitCode "CEL" ;
-            schema:unitText "°C" ;
-            schema:value 11.9 ],
-        [ a schema:PropertyValue ;
-            schema:name "Días de lluvia"@es ;
-            schema:propertyID "DIAS_LLUVIA" ;
-            schema:unitCode "DAY" ;
-            schema:unitText "días" ;
-            schema:value 5 ] ;
+            schema:value 57.0 ] ;
     schema:observationAbout estacion:8025 ;
     schema:observationDate "2024-04"^^xsd:gYearMonth ;
     schema:subjectOf dataset:aemet-estadisticas .
 
 poblacion:03014-2023 a schema:Observation ;
     schema:additionalProperty [ a schema:PropertyValue ;
-            schema:name "Hombres"@es ;
-            schema:propertyID "POBLACION_HOMBRES" ;
-            schema:unitText "habitantes" ;
-            schema:value 168377 ],
-        [ a schema:PropertyValue ;
             schema:name "Mujeres"@es ;
             schema:propertyID "POBLACION_MUJERES" ;
             schema:unitText "habitantes" ;
-            schema:value 180905 ] ;
+            schema:value 180905 ],
+        [ a schema:PropertyValue ;
+            schema:name "Hombres"@es ;
+            schema:propertyID "POBLACION_HOMBRES" ;
+            schema:unitText "habitantes" ;
+            schema:value 168377 ] ;
     schema:observationAbout municipio:03014 ;
     schema:observationDate "2023-01-01"^^xsd:date ;
     schema:subjectOf dataset:ine-2856 ;
@@ -394,15 +394,15 @@ poblacion:03014-2023 a schema:Observation ;
 
 poblacion:03014-2024 a schema:Observation ;
     schema:additionalProperty [ a schema:PropertyValue ;
-            schema:name "Mujeres"@es ;
-            schema:propertyID "POBLACION_MUJERES" ;
-            schema:unitText "habitantes" ;
-            schema:value 185714 ],
-        [ a schema:PropertyValue ;
             schema:name "Hombres"@es ;
             schema:propertyID "POBLACION_HOMBRES" ;
             schema:unitText "habitantes" ;
-            schema:value 173006 ] ;
+            schema:value 173006 ],
+        [ a schema:PropertyValue ;
+            schema:name "Mujeres"@es ;
+            schema:propertyID "POBLACION_MUJERES" ;
+            schema:unitText "habitantes" ;
+            schema:value 185714 ] ;
     schema:observationAbout municipio:03014 ;
     schema:observationDate "2024-01-01"^^xsd:date ;
     schema:subjectOf dataset:ine-2856 ;
@@ -412,15 +412,15 @@ poblacion:03014-2024 a schema:Observation ;
 
 poblacion:03065-2023 a schema:Observation ;
     schema:additionalProperty [ a schema:PropertyValue ;
-            schema:name "Hombres"@es ;
-            schema:propertyID "POBLACION_HOMBRES" ;
-            schema:unitText "habitantes" ;
-            schema:value 117760 ],
-        [ a schema:PropertyValue ;
             schema:name "Mujeres"@es ;
             schema:propertyID "POBLACION_MUJERES" ;
             schema:unitText "habitantes" ;
-            schema:value 120533 ] ;
+            schema:value 120533 ],
+        [ a schema:PropertyValue ;
+            schema:name "Hombres"@es ;
+            schema:propertyID "POBLACION_HOMBRES" ;
+            schema:unitText "habitantes" ;
+            schema:value 117760 ] ;
     schema:observationAbout municipio:03065 ;
     schema:observationDate "2023-01-01"^^xsd:date ;
     schema:subjectOf dataset:ine-2856 ;
@@ -460,21 +460,6 @@ dataset:dgt-2024 a schema:Dataset ;
 
 lugar:2023-1936 a schema:Place ;
     schema:additionalProperty [ a schema:PropertyValue ;
-            schema:name "Titularidad de la vía"@es ;
-            schema:propertyID "TITULARIDAD_VIA" ;
-            schema:value "Estatal"@es ;
-            schema:valueReference titularidad-via:1 ],
-        [ a schema:PropertyValue ;
-            schema:name "Tipo de vía"@es ;
-            schema:propertyID "TIPO_VIA" ;
-            schema:value "Autovía"@es ;
-            schema:valueReference tipo-via:3 ],
-        [ a schema:PropertyValue ;
-            schema:name "Zona"@es ;
-            schema:propertyID "ZONA" ;
-            schema:value "Carretera"@es ;
-            schema:valueReference zona:1 ],
-        [ a schema:PropertyValue ;
             schema:name "Zona agrupada"@es ;
             schema:propertyID "ZONA_AGRUPADA" ;
             schema:value "Vías interurbanas"@es ;
@@ -488,7 +473,22 @@ lugar:2023-1936 a schema:Place ;
             schema:name "Punto kilométrico"@es ;
             schema:propertyID "KM" ;
             schema:unitCode "KMT" ;
-            schema:value 238.8 ] ;
+            schema:value 238.8 ],
+        [ a schema:PropertyValue ;
+            schema:name "Titularidad de la vía"@es ;
+            schema:propertyID "TITULARIDAD_VIA" ;
+            schema:value "Estatal"@es ;
+            schema:valueReference titularidad-via:1 ],
+        [ a schema:PropertyValue ;
+            schema:name "Zona"@es ;
+            schema:propertyID "ZONA" ;
+            schema:value "Carretera"@es ;
+            schema:valueReference zona:1 ],
+        [ a schema:PropertyValue ;
+            schema:name "Tipo de vía"@es ;
+            schema:propertyID "TIPO_VIA" ;
+            schema:value "Autovía"@es ;
+            schema:valueReference tipo-via:3 ] ;
     schema:containedInPlace municipio:03014 ;
     schema:name "A-31, km 238.8"@es .
 
@@ -518,41 +518,45 @@ lugar:2023-99472 a schema:Place ;
 
 lugar:2024-1715 a schema:Place ;
     schema:additionalProperty [ a schema:PropertyValue ;
-            schema:name "Zona"@es ;
-            schema:propertyID "ZONA" ;
-            schema:value "Carretera"@es ;
-            schema:valueReference zona:1 ],
-        [ a schema:PropertyValue ;
-            schema:name "Tamaño del municipio"@es ;
-            schema:propertyID "TAMANO_MUNICIPIO" ;
-            schema:value "Municipio de menos de 5.000 habitantes"@es ],
-        [ a schema:PropertyValue ;
             schema:name "Titularidad de la vía"@es ;
             schema:propertyID "TITULARIDAD_VIA" ;
             schema:value "Autonómica"@es ;
             schema:valueReference titularidad-via:2 ],
+        [ a schema:PropertyValue ;
+            schema:name "Punto kilométrico"@es ;
+            schema:propertyID "KM" ;
+            schema:unitCode "KMT" ;
+            schema:value 10.507 ],
         [ a schema:PropertyValue ;
             schema:name "Tipo de vía"@es ;
             schema:propertyID "TIPO_VIA" ;
             schema:value "Carretera Convencional de calzada única"@es ;
             schema:valueReference tipo-via:6 ],
         [ a schema:PropertyValue ;
-            schema:name "Zona agrupada"@es ;
-            schema:propertyID "ZONA_AGRUPADA" ;
-            schema:value "Vías interurbanas"@es ;
-            schema:valueReference zona-agrupada:1 ],
+            schema:name "Tamaño del municipio"@es ;
+            schema:propertyID "TAMANO_MUNICIPIO" ;
+            schema:value "Municipio de menos de 5.000 habitantes"@es ],
         [ a schema:PropertyValue ;
             schema:name "Carretera"@es ;
             schema:propertyID "CARRETERA" ;
             schema:value "CV-700" ;
             schema:valueReference carretera:CV-700 ],
         [ a schema:PropertyValue ;
-            schema:name "Punto kilométrico"@es ;
-            schema:propertyID "KM" ;
-            schema:unitCode "KMT" ;
-            schema:value 10.507 ] ;
+            schema:name "Zona"@es ;
+            schema:propertyID "ZONA" ;
+            schema:value "Carretera"@es ;
+            schema:valueReference zona:1 ],
+        [ a schema:PropertyValue ;
+            schema:name "Zona agrupada"@es ;
+            schema:propertyID "ZONA_AGRUPADA" ;
+            schema:value "Vías interurbanas"@es ;
+            schema:valueReference zona-agrupada:1 ] ;
     schema:containedInPlace provincia:03 ;
     schema:name "CV-700, km 10.507"@es .
+
+<https://www.aemet.es/> a schema:GovernmentOrganization ;
+    schema:name "Agencia Estatal de Meteorología"@es ;
+    schema:url <https://www.aemet.es/> .
 
 <https://www.ine.es/> a schema:GovernmentOrganization ;
     schema:name "Instituto Nacional de Estadística"@es ;
@@ -567,6 +571,12 @@ dataset:dgt-2023 a schema:Dataset ;
 <https://www.dgt.es/> a schema:GovernmentOrganization ;
     schema:name "Dirección General de Tráfico"@es ;
     schema:url <https://www.dgt.es/> .
+
+dataset:aemet-estadisticas a schema:Dataset ;
+    schema:creator <https://www.aemet.es/> ;
+    schema:name "Estadísticas meteorológicas mensuales por estación"@es ;
+    schema:temporalCoverage "2023/2024" ;
+    schema:url <https://www.aemet.es/es/datos_abiertos/estadisticas/estadistica_meteorofenologicas> .
 
 estacion:8025 a schema:Place ;
     schema:containedInPlace municipio:03014 ;
