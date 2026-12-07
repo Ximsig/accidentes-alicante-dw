@@ -40,3 +40,4 @@ desktop.ini
 # Datos intermedios generados por Pentaho
 /data/interim/*
 !/data/interim/.gitkeep
+.venv-linux/
