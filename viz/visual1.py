@@ -56,8 +56,8 @@ fig.add_annotation(
     text="Fuente: DGT",
     xref="paper",
     yref="paper",
-    x=1,
-    y=-0.15,
+    x=1.15,
+    y=0,
     showarrow=False
 )
 
