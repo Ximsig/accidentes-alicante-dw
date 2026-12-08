@@ -43,8 +43,8 @@ flowchart LR
 │   ├── raw/          # Datos originales descargados, sin tocar (DGT, INE, AEMET)
 │   ├── interim/      # Salidas intermedias de Pentaho (no se suben, se regeneran)
 │   ├── processed/    # CSV de Alicante filtrados y normalizados
-│   ├── external/     # Apoyo: municipios de Wikidata y GeoPackages del IGN
-│   └── geo/          # Recintos municipales del IGN para el mapa
+│   ├── external/     # Apoyo: municipios de Wikidata
+│   └── geo/          # Límites municipales del IGN recortados a Alicante (Git LFS)
 ├── docs/
 │   ├── fuentes/      # Fichas y reglas de calidad de cada fuente (apartado 2)
 │   ├── diagramas/    # Diseño conceptual, lógico y físico (apartado 3)
@@ -76,7 +76,7 @@ Cada carpeta tiene su propio `README.md` con el detalle.
 | Pentaho Data Integration (Spoon) | 10.2.0.0-222 | Procesos ETL |
 | Java | 17 | Ejecutar Pentaho |
 | Python | 3.10 o superior | Carga del almacén, RDF (generación, consultas y SHACL), visualizaciones |
-| Git | — | Control de versiones |
+| Git + Git LFS | — | Control de versiones (LFS para el GeoPackage del IGN) |
 
 Dependencias de Python:
 
@@ -92,11 +92,12 @@ El job de Pentaho se ha probado en **Windows 11**. Los pasos de Python funcionan
 
 1. **Clonar el repositorio e instalar dependencias**
    ```bash
+   git lfs install
    git clone https://github.com/Ximsig/accidentes-alicante-dw.git
    cd accidentes-alicante-dw
    pip install -r requirements.txt
    ```
-2. **Datos.** Los originales y los procesados ya están en `data/`; su origen y fecha de descarga están en [`data/README.md`](data/README.md).
+2. **Datos.** Los originales y los procesados ya están en `data/`; su origen y fecha de descarga (2026-11-13) están en [`data/README.md`](data/README.md).
 3. **Conexión a la base de datos.** Copiar `.env.example` a `.env` y rellenar la contraseña. El `.env` no se sube.
 4. **Crear el almacén.** Crear la base `accidentes_alicante` y ejecutar `sql/01_crear_esquema.sql`, `02_dimensiones.sql`, `03_hechos.sql` y `04_restricciones.sql` (detalle en [`sql/README.md`](sql/README.md)).
 5. **ETL y carga.** Abrir en Spoon [`etl/jobs/01_pipeline_completo.kjb`](etl/README.md) y ejecutarlo. Lanza las cuatro transformaciones y `etl/scripts/05_cargar_dw.py`, que carga la salida de Pentaho en PostgreSQL y comprueba los recuentos. Debe terminar con `OK: salida Pentaho auditada, cargada y comprobada en el Data Warehouse`.
@@ -107,7 +108,11 @@ El job de Pentaho se ha probado en **Windows 11**. Los pasos de Python funcionan
    python rdf/scripts/consultar.py               # consultas SPARQL de los casos de uso
    python rdf/scripts/validar_shacl.py           # validación SHACL (unos minutos)
    ```
-8. **Visualizaciones.** Ver [`viz/README.md`](viz/README.md). <!-- TODO Miguel: comando exacto cuando estén en viz/ -->
+8. **Visualizaciones** ([`viz/README.md`](viz/README.md)):
+   ```bash
+   python viz/visual1.py   # evolución mensual (CU02)
+   python viz/visual2.py   # mapa por municipio (CU01)
+   ```
 
 ---
 
@@ -118,7 +123,7 @@ El job de Pentaho se ha probado en **Windows 11**. Los pasos de Python funcionan
 | [DGT – Microdatos de accidentes con víctimas](https://www.dgt.es/menusecundario/dgt-en-cifras/dgt-en-cifras-resultados/dgt-en-cifras-detalle/Ficheros-de-microdatos-de-accidentes-con-victimas-2024/) | Accidentes con víctimas (tabla + diccionario) | 2023, 2024 | Fuente: DGT |
 | [AEMET](https://www.aemet.es/es/datos_abiertos/estadisticas/estadistica_meteorofenologicas) | Estadísticas mensuales por estación y normales 1991–2020 | 2023, 2024 | © AEMET / Fuente: AEMET |
 | [INE](https://www.ine.es/jaxiT3/Tabla.htm?t=2856) | Población por municipio (tabla 2856) | 2023, 2024 | Fuente: INE |
-| [IGN / CNIG](https://centrodedescargas.cnig.es/) | Recintos municipales (mapa de la visualización 2) | 2023, 2024 | CC BY 4.0 ign.es |
+| [IGN / CNIG](https://centrodedescargas.cnig.es/) | Límites municipales recortados a Alicante (mapa de la visualización 2) | 2023, 2024 | CC BY 4.0 ign.es |
 | [Wikidata](https://www.wikidata.org/) | Enriquecimiento de municipios | — | CC0 (sin requisito) |
 
 Las condiciones detalladas de cada fuente están en [`LICENSE-DATA.md`](LICENSE-DATA.md) y en [`docs/fuentes/`](docs/fuentes/README.md).
