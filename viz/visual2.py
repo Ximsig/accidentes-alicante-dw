@@ -36,7 +36,7 @@ accidentes_municipio = (
 )
 
 municipios = gpd.read_file(
-    "data/geo/recintos_municipales_inspire_peninbal_etrs89.shp"
+    "data/geo/municipios_alicante.gpkg"
 )
 
 # Seleccionar únicamente la provincia de Alicante
@@ -95,5 +95,17 @@ fig.update_layout(
     margin={"r": 0, "t": 50, "l": 0, "b": 0},
     coloraxis_colorbar_title="N.º accidentes"
 )
+
+fig.add_annotation(
+    text="Fuente: DGT | CC BY 4.0 ign.es",
+    xref="paper",
+    yref="paper",
+    x=1,
+    y=-0.15,
+    showarrow=False
+)
+
+fig.write_html("viz/visual2.html")
+fig.write_image("viz/visual2.png")
 
 fig.show()
