@@ -1,0 +1,65 @@
+# Accidente inventado con errores a propósito, para comprobar que las formas SHACL los detectan.
+# python rdf/scripts/validar_shacl.py --datos rdf/shapes/pruebas/accidente_invalido.ttl
+# Errores esperados:
+#   1. Fecha de 2025 (fuera del periodo 2023-2024).
+#   2. HORA = 25.
+#   3. Víctimas (5) distinto de fallecidos + heridos (1 + 1 + 1).
+#   4. Falta CONDICION_FIRME.
+#   5. Municipio con código INE de otra provincia, sin enlace a Wikidata
+#      y con coordenadas fuera de Alicante.
+@prefix schema: <https://schema.org/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+@prefix accidente: <https://ximsig.github.io/accidentes-alicante-dw/id/accidente/> .
+@prefix lugar: <https://ximsig.github.io/accidentes-alicante-dw/id/lugar/> .
+@prefix municipio: <https://ximsig.github.io/accidentes-alicante-dw/id/municipio/> .
+@prefix provincia: <https://ximsig.github.io/accidentes-alicante-dw/id/provincia/> .
+@prefix dataset: <https://ximsig.github.io/accidentes-alicante-dw/id/dataset/> .
+@prefix condicion-meteo: <https://ximsig.github.io/accidentes-alicante-dw/voc/condicion-meteo/> .
+@prefix condicion-iluminacion: <https://ximsig.github.io/accidentes-alicante-dw/voc/condicion-iluminacion/> .
+@prefix zona: <https://ximsig.github.io/accidentes-alicante-dw/voc/zona/> .
+@prefix tipo-via: <https://ximsig.github.io/accidentes-alicante-dw/voc/tipo-via/> .
+@prefix titularidad-via: <https://ximsig.github.io/accidentes-alicante-dw/voc/titularidad-via/> .
+
+accidente:2024-0 a schema:Event ;
+    schema:identifier "2024-0" ;
+    schema:name "Accidente de prueba con errores"@es ;
+    schema:startDate "2025-02"^^xsd:gYearMonth ;
+    schema:additionalType wd:Q9687 ;
+    schema:subjectOf dataset:dgt-2024 ;
+    schema:location lugar:2024-0 ;
+    schema:additionalProperty
+        [ a schema:PropertyValue ; schema:propertyID "HORA" ; schema:name "Hora"@es ; schema:value 25 ] ,
+        [ a schema:PropertyValue ; schema:propertyID "DIA_SEMANA" ; schema:name "Día de la semana"@es ;
+          schema:value "Lunes"@es ; schema:valueReference schema:Monday ] ,
+        [ a schema:PropertyValue ; schema:propertyID "TOTAL_MU30DF" ; schema:name "Fallecidos a 30 días"@es ; schema:value 1 ] ,
+        [ a schema:PropertyValue ; schema:propertyID "TOTAL_HG30DF" ; schema:name "Heridos hospitalizados a 30 días"@es ; schema:value 1 ] ,
+        [ a schema:PropertyValue ; schema:propertyID "TOTAL_HL30DF" ; schema:name "Heridos no hospitalizados a 30 días"@es ; schema:value 1 ] ,
+        [ a schema:PropertyValue ; schema:propertyID "TOTAL_VICTIMAS_30DF" ; schema:name "Total de víctimas a 30 días"@es ; schema:value 5 ] ,
+        [ a schema:PropertyValue ; schema:propertyID "TOTAL_VEHICULOS" ; schema:name "Vehículos implicados"@es ; schema:value 2 ] ,
+        [ a schema:PropertyValue ; schema:propertyID "TIPO_ACCIDENTE" ; schema:name "Tipo de accidente"@es ; schema:value "Lateral"@es ] ,
+        [ a schema:PropertyValue ; schema:propertyID "CONDICION_METEO" ; schema:name "Condición meteorológica"@es ;
+          schema:value "Despejado"@es ; schema:valueReference condicion-meteo:1 ] ,
+        [ a schema:PropertyValue ; schema:propertyID "CONDICION_ILUMINACION" ; schema:name "Condición de iluminación"@es ;
+          schema:value "Luz del día natural, solar"@es ; schema:valueReference condicion-iluminacion:1 ] .
+
+lugar:2024-0 a schema:Place ;
+    schema:name "Calle de prueba" ;
+    schema:containedInPlace municipio:46250 ;
+    schema:additionalProperty
+        [ a schema:PropertyValue ; schema:propertyID "ZONA" ; schema:name "Zona"@es ; schema:value "Calle"@es ; schema:valueReference zona:3 ] ,
+        [ a schema:PropertyValue ; schema:propertyID "TIPO_VIA" ; schema:name "Tipo de vía"@es ; schema:value "Vía para automóviles"@es ; schema:valueReference tipo-via:4 ] ,
+        [ a schema:PropertyValue ; schema:propertyID "TITULARIDAD_VIA" ; schema:name "Titularidad de la vía"@es ; schema:value "Municipal"@es ; schema:valueReference titularidad-via:4 ] .
+
+municipio:46250 a schema:City ;
+    schema:identifier "46250" ;
+    schema:name "Valencia"@es ;
+    schema:containedInPlace provincia:03 ;
+    schema:geo [ a schema:GeoCoordinates ; schema:latitude 39.47 ; schema:longitude -0.376 ] .
+
+dataset:dgt-2024 a schema:Dataset ;
+    schema:name "Microdatos de accidentes con víctimas 2024" ;
+    schema:url <https://www.dgt.es/> ;
+    schema:creator <https://www.dgt.es/> ;
+    schema:temporalCoverage "2024" .
+<https://www.dgt.es/> a schema:GovernmentOrganization ; schema:name "Dirección General de Tráfico" ; schema:url <https://www.dgt.es/> .

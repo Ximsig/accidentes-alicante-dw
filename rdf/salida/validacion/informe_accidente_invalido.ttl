@@ -1,0 +1,113 @@
+@prefix dataset: <https://ximsig.github.io/accidentes-alicante-dw/id/dataset/> .
+@prefix ex: <https://ximsig.github.io/accidentes-alicante-dw/shapes/> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+[] a sh:ValidationReport ;
+    sh:conforms false ;
+    sh:result [ a sh:ValidationResult ;
+            sh:detail [ a sh:ValidationResult ;
+                    sh:focusNode _:n782cd4a606b34522a0d50b638e83e2b4b14 ;
+                    sh:resultMessage "Value is not <= Literal(\"39.0\", datatype=xsd:decimal)" ;
+                    sh:resultPath schema:latitude ;
+                    sh:resultSeverity sh:Violation ;
+                    sh:sourceConstraintComponent sh:MaxInclusiveConstraintComponent ;
+                    sh:sourceShape [ sh:datatype xsd:decimal ;
+                            sh:maxCount 1 ;
+                            sh:maxInclusive 39.0 ;
+                            sh:minCount 1 ;
+                            sh:minInclusive 37.8 ;
+                            sh:path schema:latitude ] ;
+                    sh:value 39.47 ] ;
+            sh:focusNode <https://ximsig.github.io/accidentes-alicante-dw/id/municipio/46250> ;
+            sh:resultMessage "Value does not conform to Shape ex:CoordenadasAlicanteShape. See details for more information." ;
+            sh:resultPath schema:geo ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:NodeConstraintComponent ;
+            sh:sourceShape [ sh:maxCount 1 ;
+                    sh:minCount 1 ;
+                    sh:node ex:CoordenadasAlicanteShape ;
+                    sh:path schema:geo ] ;
+            sh:value _:n782cd4a606b34522a0d50b638e83e2b4b14 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://ximsig.github.io/accidentes-alicante-dw/id/municipio/46250> ;
+            sh:resultMessage "El municipio debe llevar su código INE de 5 cifras de la provincia 03." ;
+            sh:resultPath schema:identifier ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:PatternConstraintComponent ;
+            sh:sourceShape [ sh:datatype xsd:string ;
+                    sh:maxCount 1 ;
+                    sh:message "El municipio debe llevar su código INE de 5 cifras de la provincia 03." ;
+                    sh:minCount 1 ;
+                    sh:path schema:identifier ;
+                    sh:pattern "^03[0-9]{3}$" ] ;
+            sh:value "46250" ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://ximsig.github.io/accidentes-alicante-dw/id/accidente/2024-0> ;
+            sh:resultMessage "Falta CONDICION_FIRME o no enlaza con un código del vocabulario DGT." ;
+            sh:resultPath schema:additionalProperty ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:QualifiedMinCountConstraintComponent ;
+            sh:sourceShape ex:pFirme ],
+        [ a sh:ValidationResult ;
+            sh:focusNode dataset:dgt-2024 ;
+            sh:resultMessage "Accidente https://ximsig.github.io/accidentes-alicante-dw/id/accidente/2024-0: TOTAL_VICTIMAS_30DF (5) no coincide con fallecidos + heridos (3)." ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraint [ a sh:SPARQLConstraint ;
+                    sh:message "Accidente {?value}: TOTAL_VICTIMAS_30DF ({?total}) no coincide con fallecidos + heridos ({?suma})." ;
+                    sh:prefixes ex: ;
+                    sh:select """
+            SELECT $this ?value
+                   (SUM(IF(?id = "TOTAL_VICTIMAS_30DF", ?v, 0)) AS ?total)
+                   (SUM(IF(?id = "TOTAL_VICTIMAS_30DF", 0, ?v)) AS ?suma)
+            WHERE {
+                ?value schema:subjectOf $this ;
+                       schema:additionalProperty ?p .
+                ?p schema:propertyID ?id ;
+                   schema:value ?v .
+                FILTER (?id IN ("TOTAL_VICTIMAS_30DF", "TOTAL_MU30DF", "TOTAL_HG30DF", "TOTAL_HL30DF"))
+            }
+            GROUP BY $this ?value
+            HAVING (SUM(IF(?id = "TOTAL_VICTIMAS_30DF", ?v, 0)) != SUM(IF(?id = "TOTAL_VICTIMAS_30DF", 0, ?v)))
+            """ ] ;
+            sh:sourceConstraintComponent sh:SPARQLConstraintComponent ;
+            sh:sourceShape ex:CoherenciaVictimasShape ;
+            sh:value <https://ximsig.github.io/accidentes-alicante-dw/id/accidente/2024-0> ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://ximsig.github.io/accidentes-alicante-dw/id/accidente/2024-0> ;
+            sh:resultMessage "Falta HORA o no es un entero entre 0 y 23." ;
+            sh:resultPath schema:additionalProperty ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:QualifiedMinCountConstraintComponent ;
+            sh:sourceShape ex:pHora ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://ximsig.github.io/accidentes-alicante-dw/id/municipio/46250> ;
+            sh:resultMessage "El municipio debe enlazar con su entidad de Wikidata." ;
+            sh:resultPath schema:sameAs ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape [ sh:maxCount 1 ;
+                    sh:message "El municipio debe enlazar con su entidad de Wikidata." ;
+                    sh:minCount 1 ;
+                    sh:nodeKind sh:IRI ;
+                    sh:path schema:sameAs ;
+                    sh:pattern "^http://www\\.wikidata\\.org/entity/Q[0-9]+$" ] ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://ximsig.github.io/accidentes-alicante-dw/id/accidente/2024-0> ;
+            sh:resultMessage "La fecha es año-mes (la DGT no publica el día) y debe ser de 2023 o 2024." ;
+            sh:resultPath schema:startDate ;
+            sh:resultSeverity sh:Violation ;
+            sh:sourceConstraintComponent sh:PatternConstraintComponent ;
+            sh:sourceShape [ sh:datatype xsd:gYearMonth ;
+                    sh:maxCount 1 ;
+                    sh:message "La fecha es año-mes (la DGT no publica el día) y debe ser de 2023 o 2024." ;
+                    sh:minCount 1 ;
+                    sh:path schema:startDate ;
+                    sh:pattern "^20(23|24)-(0[1-9]|1[0-2])$" ] ;
+            sh:value "2025-02"^^xsd:gYearMonth ] .
+
+_:n782cd4a606b34522a0d50b638e83e2b4b14 a schema:GeoCoordinates ;
+    schema:latitude 39.47 ;
+    schema:longitude -0.376 .
+

@@ -1,0 +1,7 @@
+Fichero validado: ejemplo_accidentes.ttl
+Tripletas (con vocabularios): 1055
+Conforme: SÍ
+Violaciones: 0
+Avisos: 0
+
+Resultados agrupados por mensaje:

@@ -1,0 +1,15 @@
+Fichero validado: accidente_invalido.ttl
+Tripletas (con vocabularios): 507
+Conforme: NO
+Violaciones: 8
+Avisos: 0
+
+Resultados agrupados por mensaje:
+  [Violation] x1: La fecha es año-mes (la DGT no publica el día) y debe ser de 2023 o 2024.
+  [Violation] x1: Falta HORA o no es un entero entre 0 y 23.
+  [Violation] x1: Falta CONDICION_FIRME o no enlaza con un código del vocabulario DGT.
+  [Violation] x1: Accidente https://ximsig.github.io/accidentes-alicante-dw/id/accidente/2024-0: TOTAL_VICTIMAS_30DF (5) no coincide con fallecidos + heridos (3).
+  [Violation] x1: El municipio debe llevar su código INE de 5 cifras de la provincia 03.
+  [Violation] x1: El municipio debe enlazar con su entidad de Wikidata.
+  [Violation] x1: Value does not conform to Shape ex:CoordenadasAlicanteShape. See details for more information.
+  [Violation] x1: Value is not <= Literal("39.0", datatype=xsd:decimal)

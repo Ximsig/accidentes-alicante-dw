@@ -1,0 +1,272 @@
+# Formas SHACL del grafo de accidentes de tráfico con víctimas de Alicante (2023-2024).
+# Validan rdf/salida/accidentes_alicante.ttl junto con rdf/mapeos/vocabularios.ttl.
+# Uso: python rdf/scripts/validar_shacl.py
+
+@prefix sh:     <http://www.w3.org/ns/shacl#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix schema: <https://schema.org/> .
+@prefix wd:     <http://www.wikidata.org/entity/> .
+@prefix dataset:   <https://ximsig.github.io/accidentes-alicante-dw/id/dataset/> .
+@prefix provincia: <https://ximsig.github.io/accidentes-alicante-dw/id/provincia/> .
+@prefix ex:     <https://ximsig.github.io/accidentes-alicante-dw/shapes/> .
+
+ex: sh:declare [
+    sh:prefix "schema" ;
+    sh:namespace "https://schema.org/"^^xsd:anyURI
+] .
+
+# ---------------------------------------------------------------------------
+# 1. Accidente (schema:Event)
+# ---------------------------------------------------------------------------
+ex:AccidenteShape a sh:NodeShape ;
+    sh:targetClass schema:Event ;
+    sh:nodeKind sh:IRI ;
+    sh:property [
+        sh:path schema:identifier ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:pattern "^20(23|24)-[0-9]+$" ;
+        sh:message "El identificador debe ser año-ID_ACCIDENTE (2023 o 2024)."
+    ] ;
+    sh:property [
+        sh:path schema:name ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:datatype rdf:langString
+    ] ;
+    sh:property [
+        sh:path schema:startDate ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:datatype xsd:gYearMonth ;
+        sh:pattern "^20(23|24)-(0[1-9]|1[0-2])$" ;
+        sh:message "La fecha es año-mes (la DGT no publica el día) y debe ser de 2023 o 2024."
+    ] ;
+    sh:property [
+        sh:path schema:additionalType ;
+        sh:minCount 1 ;
+        sh:hasValue wd:Q9687 ;
+        sh:message "Todo accidente debe tipificarse como wd:Q9687 (accidente de tráfico)."
+    ] ;
+    sh:property [
+        sh:path schema:location ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:class schema:Place ;
+        sh:node ex:LugarAccidenteShape
+    ] ;
+    sh:property [
+        sh:path schema:subjectOf ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:in ( dataset:dgt-2023 dataset:dgt-2024 )
+    ] ;
+    sh:property [
+        sh:path schema:additionalProperty ;
+        sh:class schema:PropertyValue
+    ] ;
+    # Propiedades DGT obligatorias: exactamente una de cada.
+    sh:property ex:pHora , ex:pDiaSemana , ex:pMuertos , ex:pHeridosGraves , ex:pHeridosLeves ,
+                ex:pVictimas , ex:pVehiculos , ex:pMeteo , ex:pIluminacion , ex:pFirme ;
+    # Tipo de accidente: se espera, pero la DGT lo deja vacío en algún caso -> aviso, no error.
+    sh:property [
+        sh:path schema:additionalProperty ;
+        sh:qualifiedValueShape [ sh:property [ sh:path schema:propertyID ; sh:hasValue "TIPO_ACCIDENTE" ] ] ;
+        sh:qualifiedMinCount 1 ; sh:qualifiedMaxCount 1 ;
+        sh:severity sh:Warning ;
+        sh:message "Accidente sin TIPO_ACCIDENTE (dato vacío en la fuente DGT)."
+    ] .
+
+# Coherencia: víctimas a 30 días = fallecidos + heridos hospitalizados + no hospitalizados.
+# Se evalúa una vez por dataset DGT (y no una vez por accidente) y con una agregación
+# en lugar de cuatro uniones, porque así pyshacl la resuelve en segundos y no en horas.
+# El resultado señala el accidente en sh:value.
+ex:CoherenciaVictimasShape a sh:NodeShape ;
+    sh:targetNode dataset:dgt-2023 , dataset:dgt-2024 ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Accidente {?value}: TOTAL_VICTIMAS_30DF ({?total}) no coincide con fallecidos + heridos ({?suma})." ;
+        sh:prefixes ex: ;
+        sh:select """
+            SELECT $this ?value
+                   (SUM(IF(?id = "TOTAL_VICTIMAS_30DF", ?v, 0)) AS ?total)
+                   (SUM(IF(?id = "TOTAL_VICTIMAS_30DF", 0, ?v)) AS ?suma)
+            WHERE {
+                ?value schema:subjectOf $this ;
+                       schema:additionalProperty ?p .
+                ?p schema:propertyID ?id ;
+                   schema:value ?v .
+                FILTER (?id IN ("TOTAL_VICTIMAS_30DF", "TOTAL_MU30DF", "TOTAL_HG30DF", "TOTAL_HL30DF"))
+            }
+            GROUP BY $this ?value
+            HAVING (SUM(IF(?id = "TOTAL_VICTIMAS_30DF", ?v, 0)) != SUM(IF(?id = "TOTAL_VICTIMAS_30DF", 0, ?v)))
+            """
+    ] .
+
+ex:pHora a sh:PropertyShape ; sh:path schema:additionalProperty ;
+    sh:qualifiedValueShape [ sh:property [ sh:path schema:propertyID ; sh:hasValue "HORA" ] ;
+                             sh:property [ sh:path schema:value ; sh:datatype xsd:integer ;
+                                           sh:minInclusive 0 ; sh:maxInclusive 23 ] ] ;
+    sh:qualifiedMinCount 1 ; sh:qualifiedMaxCount 1 ;
+    sh:message "Falta HORA o no es un entero entre 0 y 23." .
+
+ex:pDiaSemana a sh:PropertyShape ; sh:path schema:additionalProperty ;
+    sh:qualifiedValueShape [ sh:property [ sh:path schema:propertyID ; sh:hasValue "DIA_SEMANA" ] ;
+                             sh:property [ sh:path schema:valueReference ;
+                                           sh:in ( schema:Monday schema:Tuesday schema:Wednesday schema:Thursday
+                                                   schema:Friday schema:Saturday schema:Sunday ) ] ] ;
+    sh:qualifiedMinCount 1 ; sh:qualifiedMaxCount 1 ;
+    sh:message "Falta DIA_SEMANA o no apunta a un schema:DayOfWeek." .
+
+ex:pMuertos a sh:PropertyShape ; sh:path schema:additionalProperty ;
+    sh:qualifiedValueShape [ sh:property [ sh:path schema:propertyID ; sh:hasValue "TOTAL_MU30DF" ] ; sh:node ex:ConteoShape ] ;
+    sh:qualifiedMinCount 1 ; sh:qualifiedMaxCount 1 ;
+    sh:message "Falta TOTAL_MU30DF (fallecidos a 30 días) o no es un entero >= 0." .
+
+ex:pHeridosGraves a sh:PropertyShape ; sh:path schema:additionalProperty ;
+    sh:qualifiedValueShape [ sh:property [ sh:path schema:propertyID ; sh:hasValue "TOTAL_HG30DF" ] ; sh:node ex:ConteoShape ] ;
+    sh:qualifiedMinCount 1 ; sh:qualifiedMaxCount 1 ;
+    sh:message "Falta TOTAL_HG30DF (heridos hospitalizados) o no es un entero >= 0." .
+
+ex:pHeridosLeves a sh:PropertyShape ; sh:path schema:additionalProperty ;
+    sh:qualifiedValueShape [ sh:property [ sh:path schema:propertyID ; sh:hasValue "TOTAL_HL30DF" ] ; sh:node ex:ConteoShape ] ;
+    sh:qualifiedMinCount 1 ; sh:qualifiedMaxCount 1 ;
+    sh:message "Falta TOTAL_HL30DF (heridos no hospitalizados) o no es un entero >= 0." .
+
+ex:pVictimas a sh:PropertyShape ; sh:path schema:additionalProperty ;
+    sh:qualifiedValueShape [ sh:property [ sh:path schema:propertyID ; sh:hasValue "TOTAL_VICTIMAS_30DF" ] ; sh:node ex:ConteoShape ] ;
+    sh:qualifiedMinCount 1 ; sh:qualifiedMaxCount 1 ;
+    sh:message "Falta TOTAL_VICTIMAS_30DF o no es un entero >= 0." .
+
+ex:pVehiculos a sh:PropertyShape ; sh:path schema:additionalProperty ;
+    sh:qualifiedValueShape [ sh:property [ sh:path schema:propertyID ; sh:hasValue "TOTAL_VEHICULOS" ] ; sh:node ex:ConteoShape ] ;
+    sh:qualifiedMinCount 1 ; sh:qualifiedMaxCount 1 ;
+    sh:message "Falta TOTAL_VEHICULOS o no es un entero >= 0." .
+
+ex:pMeteo a sh:PropertyShape ; sh:path schema:additionalProperty ;
+    sh:qualifiedValueShape [ sh:property [ sh:path schema:propertyID ; sh:hasValue "CONDICION_METEO" ] ; sh:node ex:CodigoDGTShape ] ;
+    sh:qualifiedMinCount 1 ; sh:qualifiedMaxCount 1 ;
+    sh:message "Falta CONDICION_METEO o no enlaza con un código del vocabulario DGT." .
+
+ex:pIluminacion a sh:PropertyShape ; sh:path schema:additionalProperty ;
+    sh:qualifiedValueShape [ sh:property [ sh:path schema:propertyID ; sh:hasValue "CONDICION_ILUMINACION" ] ; sh:node ex:CodigoDGTShape ] ;
+    sh:qualifiedMinCount 1 ; sh:qualifiedMaxCount 1 ;
+    sh:message "Falta CONDICION_ILUMINACION o no enlaza con un código del vocabulario DGT." .
+
+ex:pFirme a sh:PropertyShape ; sh:path schema:additionalProperty ;
+    sh:qualifiedValueShape [ sh:property [ sh:path schema:propertyID ; sh:hasValue "CONDICION_FIRME" ] ; sh:node ex:CodigoDGTShape ] ;
+    sh:qualifiedMinCount 1 ; sh:qualifiedMaxCount 1 ;
+    sh:message "Falta CONDICION_FIRME o no enlaza con un código del vocabulario DGT." .
+
+# ---------------------------------------------------------------------------
+# 2. Valores de las propiedades adicionales
+# ---------------------------------------------------------------------------
+ex:PropertyValueShape a sh:NodeShape ;
+    sh:targetClass schema:PropertyValue ;
+    sh:property [ sh:path schema:propertyID ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path schema:name ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype rdf:langString ] ;
+    sh:property [ sh:path schema:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:Literal ] ;
+    sh:property [ sh:path schema:valueReference ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] .
+
+# Recuento de personas o vehículos.
+ex:ConteoShape a sh:NodeShape ;
+    sh:property [ sh:path schema:value ; sh:datatype xsd:integer ; sh:minInclusive 0 ] .
+
+# Valor codificado: el texto y un enlace a un término del vocabulario de la DGT.
+ex:CodigoDGTShape a sh:NodeShape ;
+    sh:property [ sh:path schema:value ; sh:datatype rdf:langString ] ;
+    sh:property [ sh:path schema:valueReference ; sh:minCount 1 ;
+                  sh:class schema:DefinedTerm ] .
+
+ex:DefinedTermShape a sh:NodeShape ;
+    sh:targetClass schema:DefinedTerm ;
+    sh:property [ sh:path schema:inDefinedTermSet ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path schema:termCode ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path schema:name ; sh:minCount 1 ; sh:datatype rdf:langString ] .
+
+# ---------------------------------------------------------------------------
+# 3. Lugar del accidente, municipios y provincia
+# ---------------------------------------------------------------------------
+ex:LugarAccidenteShape a sh:NodeShape ;
+    sh:property [ sh:path schema:name ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [
+        sh:path schema:containedInPlace ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:or ( [ sh:class schema:City ] [ sh:hasValue provincia:03 ] ) ;
+        sh:message "El lugar debe estar en un municipio o, si es < 5.000 hab. (código 00000), en la provincia."
+    ] ;
+    sh:property ex:pZona , ex:pTipoVia , ex:pTitularidad .
+
+ex:pZona a sh:PropertyShape ; sh:path schema:additionalProperty ;
+    sh:qualifiedValueShape [ sh:property [ sh:path schema:propertyID ; sh:hasValue "ZONA" ] ; sh:node ex:CodigoDGTShape ] ;
+    sh:qualifiedMinCount 1 ; sh:qualifiedMaxCount 1 ; sh:message "Falta ZONA en el lugar del accidente." .
+
+ex:pTipoVia a sh:PropertyShape ; sh:path schema:additionalProperty ;
+    sh:qualifiedValueShape [ sh:property [ sh:path schema:propertyID ; sh:hasValue "TIPO_VIA" ] ; sh:node ex:CodigoDGTShape ] ;
+    sh:qualifiedMinCount 1 ; sh:qualifiedMaxCount 1 ; sh:message "Falta TIPO_VIA en el lugar del accidente." .
+
+ex:pTitularidad a sh:PropertyShape ; sh:path schema:additionalProperty ;
+    sh:qualifiedValueShape [ sh:property [ sh:path schema:propertyID ; sh:hasValue "TITULARIDAD_VIA" ] ; sh:node ex:CodigoDGTShape ] ;
+    sh:qualifiedMinCount 1 ; sh:qualifiedMaxCount 1 ; sh:message "Falta TITULARIDAD_VIA en el lugar del accidente." .
+
+ex:MunicipioShape a sh:NodeShape ;
+    sh:targetClass schema:City ;
+    sh:property [
+        sh:path schema:identifier ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:datatype xsd:string ; sh:pattern "^03[0-9]{3}$" ;
+        sh:message "El municipio debe llevar su código INE de 5 cifras de la provincia 03."
+    ] ;
+    sh:property [ sh:path schema:name ; sh:minCount 1 ] ;
+    sh:property [
+        sh:path schema:sameAs ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ; sh:pattern "^http://www\\.wikidata\\.org/entity/Q[0-9]+$" ;
+        sh:message "El municipio debe enlazar con su entidad de Wikidata."
+    ] ;
+    sh:property [ sh:path schema:containedInPlace ; sh:minCount 1 ; sh:hasValue provincia:03 ] ;
+    sh:property [ sh:path schema:geo ; sh:minCount 1 ; sh:maxCount 1 ; sh:node ex:CoordenadasAlicanteShape ] .
+
+# Caja que envuelve la provincia de Alicante (con margen).
+ex:CoordenadasAlicanteShape a sh:NodeShape ;
+    sh:class schema:GeoCoordinates ;
+    sh:property [ sh:path schema:latitude ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ;
+                  sh:minInclusive 37.8 ; sh:maxInclusive 39.0 ] ;
+    sh:property [ sh:path schema:longitude ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ;
+                  sh:minInclusive -1.2 ; sh:maxInclusive 0.3 ] ;
+    sh:message "Coordenadas fuera de la provincia de Alicante." .
+
+ex:ProvinciaShape a sh:NodeShape ;
+    sh:targetClass schema:AdministrativeArea ;
+    sh:property [ sh:path schema:identifier ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path schema:name ; sh:minCount 1 ] ;
+    sh:property [ sh:path schema:sameAs ; sh:minCount 1 ; sh:nodeKind sh:IRI ] .
+
+# ---------------------------------------------------------------------------
+# 4. Observaciones (población INE, clima mensual y normales AEMET)
+# ---------------------------------------------------------------------------
+ex:ObservacionShape a sh:NodeShape ;
+    sh:targetClass schema:Observation ;
+    sh:property [ sh:path schema:observationAbout ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:or ( [ sh:class schema:City ] [ sh:class schema:Place ] ) ] ;
+    sh:property [ sh:path schema:subjectOf ; sh:minCount 1 ; sh:maxCount 1 ; sh:class schema:Dataset ] ;
+    sh:xone (
+        [ sh:property [ sh:path schema:observationDate ; sh:minCount 1 ; sh:maxCount 1 ] ]
+        [ sh:property [ sh:path schema:observationPeriod ; sh:minCount 1 ; sh:maxCount 1 ] ]
+    ) ;
+    sh:message "Cada observación tiene o una fecha (INE, AEMET mensual) o un periodo de referencia (normales), no ambos." .
+
+ex:PoblacionShape a sh:NodeShape ;
+    sh:targetSubjectsOf schema:variableMeasured ;
+    sh:property [ sh:path schema:variableMeasured ; sh:hasValue "POBLACION_TOTAL" ] ;
+    sh:property [ sh:path schema:observationAbout ; sh:class schema:City ] ;
+    sh:property [ sh:path schema:observationDate ; sh:datatype xsd:date ;
+                  sh:in ( "2023-01-01"^^xsd:date "2024-01-01"^^xsd:date ) ] ;
+    sh:property [ sh:path schema:value ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:datatype xsd:integer ; sh:minExclusive 0 ] ;
+    sh:property [ sh:path schema:unitText ; sh:hasValue "habitantes" ] .
+
+# ---------------------------------------------------------------------------
+# 5. Procedencia
+# ---------------------------------------------------------------------------
+ex:DatasetShape a sh:NodeShape ;
+    sh:targetClass schema:Dataset ;
+    sh:property [ sh:path schema:name ; sh:minCount 1 ] ;
+    sh:property [ sh:path schema:url ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path schema:creator ; sh:minCount 1 ; sh:class schema:GovernmentOrganization ] ;
+    sh:property [ sh:path schema:temporalCoverage ; sh:minCount 1 ] .

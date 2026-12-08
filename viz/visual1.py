@@ -52,4 +52,16 @@ fig.update_layout(
     )
 )
 
+fig.add_annotation(
+    text="Fuente: DGT",
+    xref="paper",
+    yref="paper",
+    x=1.15,
+    y=0,
+    showarrow=False
+)
+
+fig.write_html("viz/visual1.html")
+fig.write_image("viz/visual1.png")
+
 fig.show()

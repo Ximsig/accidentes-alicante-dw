@@ -1,0 +1,8 @@
+Fichero validado: accidentes_alicante.ttl
+Tripletas (con vocabularios): 812206
+Conforme: SÍ
+Violaciones: 0
+Avisos: 2
+
+Resultados agrupados por mensaje:
+  [Warning] x2: Accidente sin TIPO_ACCIDENTE (dato vacío en la fuente DGT).

@@ -1,0 +1,31 @@
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+[] a sh:ValidationReport ;
+    sh:conforms true ;
+    sh:result [ a sh:ValidationResult ;
+            sh:focusNode <https://ximsig.github.io/accidentes-alicante-dw/id/accidente/2024-1924> ;
+            sh:resultMessage "Accidente sin TIPO_ACCIDENTE (dato vacío en la fuente DGT)." ;
+            sh:resultPath schema:additionalProperty ;
+            sh:resultSeverity sh:Warning ;
+            sh:sourceConstraintComponent sh:QualifiedMinCountConstraintComponent ;
+            sh:sourceShape _:n83b98675d92e4982b293572bd3c2655eb11 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://ximsig.github.io/accidentes-alicante-dw/id/accidente/2024-3730> ;
+            sh:resultMessage "Accidente sin TIPO_ACCIDENTE (dato vacío en la fuente DGT)." ;
+            sh:resultPath schema:additionalProperty ;
+            sh:resultSeverity sh:Warning ;
+            sh:sourceConstraintComponent sh:QualifiedMinCountConstraintComponent ;
+            sh:sourceShape _:n83b98675d92e4982b293572bd3c2655eb11 ] .
+
+_:N0526b7c377ee44e1a6ddf532627a7d5f sh:property [ sh:hasValue "TIPO_ACCIDENTE" ;
+            sh:path schema:propertyID ] .
+
+_:n83b98675d92e4982b293572bd3c2655eb11 sh:message "Accidente sin TIPO_ACCIDENTE (dato vacío en la fuente DGT)." ;
+    sh:path schema:additionalProperty ;
+    sh:qualifiedMaxCount 1 ;
+    sh:qualifiedMinCount 1 ;
+    sh:qualifiedValueShape _:N0526b7c377ee44e1a6ddf532627a7d5f ;
+    sh:severity sh:Warning .
+

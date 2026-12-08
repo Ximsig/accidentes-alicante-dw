@@ -1,0 +1,27 @@
+digraph DW {
+ graph [rankdir=TB, bgcolor="white", fontname="DejaVu Sans", nodesep=.45, ranksep=.9, pad=.35, splines=polyline, concentrate=false];
+ node [shape=box, style="rounded,filled", fillcolor="#EEF2F7", color="#64748B", fontname="DejaVu Sans", fontsize=11, margin=".17,.11"];
+ edge [color="#74869D", penwidth=1.5, arrowsize=.55];
+ anio [label="dim_anio\nid_anio (PK) · anio", fillcolor="#E8F3FC"];
+ mes [label="dim_mes\nid_mes (PK) · mes", fillcolor="#E8F3FC"];
+ dia [label="dim_dia_semana\nid_dia_semana (PK)"];
+ hora [label="dim_hora\nid_hora (PK)"];
+ municipio [label="dim_municipio\nid_municipio (PK)\ncodigo_ine (opcional)", fillcolor="#E8F3FC"];
+ via [label="dim_via\nid_via (PK)"];
+ ambiente [label="dim_ambiente\nid_ambiente (PK)"];
+ tipo [label="dim_tipo_accidente\nid_tipo_accidente (PK)"];
+ estacion [label="dim_estacion\nid_estacion (PK)", fillcolor="#E8F3FC"];
+ facta [label="fact_accidente\n1 fila por accidente DGT\n8 FK · medidas de víctimas", fillcolor="#D4F0E9", color="#008C77", penwidth=2];
+ factp [label="fact_poblacion_municipal\nmunicipio + año", fillcolor="#D4F0E9", color="#008C77", penwidth=2];
+ factc [label="fact_clima_mensual\nestación + año + mes", fillcolor="#D4F0E9", color="#008C77", penwidth=2];
+ factn [label="fact_normal_climatologica\nestación + mes (1991–2020)", fillcolor="#D4F0E9", color="#008C77", penwidth=2];
+ {rank=same; anio; mes; municipio; dia; hora;}
+ {rank=same; via; ambiente; tipo; estacion;}
+ {rank=same; facta; factp; factc; factn;}
+ anio -> facta; anio -> factp; anio -> factc;
+ mes -> facta; mes -> factc; mes -> factn;
+ dia -> facta; hora -> facta;
+ municipio -> facta; municipio -> factp;
+ via -> facta; ambiente -> facta; tipo -> facta;
+ estacion -> factc; estacion -> factn;
+}
